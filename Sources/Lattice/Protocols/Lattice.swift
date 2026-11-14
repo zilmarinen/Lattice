@@ -5,6 +5,7 @@
 //  Created by Zack Brown on 29/08/2026.
 //
 
+import CoreGraphics
 import Deltille
 import SpriteKit
 
@@ -23,7 +24,7 @@ public protocol Lattice: SKNode where G.T.SI == S.SI,
     func clean()
     func clean(_ chunk: G.C,
                _ sieve: S.SI,
-               _ wedge: S.W) -> Bool
+               _ wedge: S.W) -> CGPath
     
     func propagate(_ keys: Set<V.K>,
                    _ insertion: Bool)
@@ -51,17 +52,18 @@ public extension Lattice {
                 
                 let sieve = chunk.tile.sieve(.chunk)
                 let wedge = store.wedge(for: sieve)
+                let path = clean(chunk,
+                                 sieve,
+                                 wedge)
                 
-                guard !wedge.isEmpty,
-                      clean(chunk,
-                            sieve,
-                            wedge) else {
+                guard !path.isEmpty else {
                     
                     emptyChunks.append(chunk)
                     
                     continue
                 }
                 
+                chunk.path = path
                 chunk.isDirty = false
             }
             

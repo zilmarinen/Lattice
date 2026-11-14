@@ -5,6 +5,7 @@
 //  Created by Zack Brown on 28/08/2026.
 //
 
+import CoreGraphics
 import Deltille
 import SpriteKit
 
@@ -43,7 +44,7 @@ open class TileLattice<C: TileChunk<V.T>,
     
     open func clean(_ chunk: C,
                     _ sieve: V.T.SI,
-                    _ wedge: DataStoreWedge<V.K, V>) -> Bool {
+                    _ wedge: DataStoreWedge<V.K, V>) -> CGPath {
         
         fatalError("clean(chunk:sieve:wedge:) has not been implemented")
     }
