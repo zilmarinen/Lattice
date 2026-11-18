@@ -6,9 +6,8 @@
 //
 
 import Deltille
-import SpriteKit
 
-public class VertexDataStore<V: DataStoreValue>: SKNode,
+public class VertexDataStore<V: DataStoreValue>: DataStoreNode<V.T>,
                                                  DataStore where V.K == V.T.D.V,
                                                                  V.K == V.T.D.SI.V {
     
@@ -16,7 +15,7 @@ public class VertexDataStore<V: DataStoreValue>: SKNode,
     public typealias R = DataStoreRegion<C, V.T, V>
     public typealias T = V.T
     
-    internal(set) public var lattice: Double {
+    override internal(set) public var lattice: Double {
         
         didSet {
             
@@ -34,13 +33,24 @@ public class VertexDataStore<V: DataStoreValue>: SKNode,
     
     public init(_ lattice: Double = 1.0) {
         
-        self.lattice = lattice
-        
-        super.init()
+        super.init(.zero,
+                   .default,
+                   lattice)
     }
     
     @available(*, unavailable)
-    required public init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+    required public init(from decoder: any Decoder) throws { fatalError("init(coder:) has not been implemented") }
+}
+
+public extension VertexDataStore {
+ 
+    var regions: [R] {
+        
+        children.compactMap {
+            
+            $0 as? R
+        }
+    }
 }
 
 public extension VertexDataStore {

@@ -6,9 +6,10 @@
 //
 
 import Deltille
-import SpriteKit
 
-public class DataStoreNode<T: Tile>: SKShapeNode, @MainActor Codable {
+open class DataStoreNode<T: Tile>: @MainActor Codable,
+                                    Equatable,
+                                    Hashable {
     
     internal enum CodingKeys: CodingKey {
         
@@ -16,6 +17,9 @@ public class DataStoreNode<T: Tile>: SKShapeNode, @MainActor Codable {
         case tile
         case scale
     }
+    
+    internal weak var parent: DataStoreNode?
+    internal var children: Set<DataStoreNode> = []
     
     public let tile: T
     public let scale: Scale
@@ -28,14 +32,7 @@ public class DataStoreNode<T: Tile>: SKShapeNode, @MainActor Codable {
         self.tile = tile
         self.scale = scale
         self.lattice = lattice
-        
-        super.init()
-        
-        update()
     }
-    
-    @available(*, unavailable)
-    required internal init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
     
     required public init(from decoder: any Decoder) throws {
         
@@ -49,10 +46,6 @@ public class DataStoreNode<T: Tile>: SKShapeNode, @MainActor Codable {
         
         self.lattice = try container.decode(Double.self,
                                             forKey: .lattice)
-        
-        super.init()
-        
-        update()
     }
     
     public func encode(to encoder: any Encoder) throws {
@@ -68,42 +61,42 @@ public class DataStoreNode<T: Tile>: SKShapeNode, @MainActor Codable {
         try container.encode(lattice,
                              forKey: .lattice)
     }
+    
+    public static func == (lhs: DataStoreNode,
+                           rhs: DataStoreNode) -> Bool {
+        
+        lhs.tile == rhs.tile &&
+        lhs.scale == rhs.scale &&
+        lhs.lattice == rhs.lattice
+    }
+    
+    public func hash(into hasher: inout Hasher) {
+        
+        hasher.combine(tile)
+        hasher.combine(scale)
+        hasher.combine(lattice)
+    }
 }
 
-private extension DataStoreNode {
+internal extension DataStoreNode {
     
-    func update() {
+    func addChild(_ node: DataStoreNode) {
         
-        name = tile.id
-        path = CGPath.tile(tile,
-                           scale,
-                           lattice)
-        lineWidth = 2.0
-        strokeColor = scale == .chunk ? .black : .white
+        guard node.parent == nil,
+              children.firstIndex(of: node) == nil else { return }
         
-        switch scale {
-            
-        case .chunk:
-            
-            let region = tile.transpose(scale,
-                                        .region)
-            
-            let origin = region.transpose(.region,
-                                          .tile)
-            
-            let offset = tile.transpose(scale,
-                                        .tile)
-            
-            position = .init((offset - origin).vertex,
-                             lattice)
-            
-        default:
-            
-            let origin = tile.transpose(scale,
-                                        .tile)
-            
-            position = .init(origin.vertex,
-                             lattice)
-        }
+        node.parent = self
+        
+        children.insert(node)
+    }
+    
+    func removeFromParent() {
+        
+        guard let parent,
+              let index = parent.children.firstIndex(of: self) else { return }
+        
+        parent.children.remove(at: index)
+        
+        self.parent = nil
     }
 }

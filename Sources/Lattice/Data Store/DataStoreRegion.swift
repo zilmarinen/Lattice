@@ -6,7 +6,6 @@
 //
 
 import Deltille
-import SpriteKit
 
 public class DataStoreRegion<C: DataStoreChunk<T, V>,
                              T: Tile,
@@ -19,9 +18,6 @@ public class DataStoreRegion<C: DataStoreChunk<T, V>,
                    .region,
                    lattice)
     }
-    
-    @available(*, unavailable)
-    required public init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
     
     required public init(from decoder: any Decoder) throws {
          

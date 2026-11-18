@@ -6,7 +6,6 @@
 //
 
 import Deltille
-import SpriteKit
 
 public class DataStoreChunk<T: Tile,
                             V: DataStoreValue>: DataStoreNode<T> {
@@ -27,9 +26,6 @@ public class DataStoreChunk<T: Tile,
                    .chunk,
                    lattice)
     }
-    
-    @available(*, unavailable)
-    required internal init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
     
     required public init(from decoder: any Decoder) throws {
          
@@ -61,11 +57,6 @@ internal extension DataStoreChunk {
 }
 
 internal extension DataStoreChunk {
-    
-    func merge(_ other: [V.K : V]) {
-        
-        data.merge(other) { (current, _) in current }
-    }
     
     func remove(_ keys: Set<V.K>) {
         

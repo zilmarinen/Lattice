@@ -6,9 +6,8 @@
 //
 
 import Deltille
-import SpriteKit
 
-public protocol DataStore: SKNode {
+public protocol DataStore {
     
     associatedtype C: DataStoreChunk<T, V>
     associatedtype I: Tile
@@ -37,17 +36,6 @@ public protocol DataStore: SKNode {
     func value(for key: V.K) -> V?
     
     func wedge(for sieve: SI) -> W
-}
-
-public extension DataStore {
-    
-    var regions: [R] {
-        
-        children.compactMap {
-            
-            $0 as? R
-        }
-    }
 }
 
 public extension DataStore {

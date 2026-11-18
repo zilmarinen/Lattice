@@ -7,11 +7,9 @@
 
 import CoreGraphics
 import Deltille
-import SpriteKit
 
 open class TileLattice<C: TileChunk<V.T>,
-                       V: DataStoreValue>: SKNode,
-                                           Lattice where V.K == V.T,
+                       V: DataStoreValue>: Lattice where V.K == V.T,
                                                          V.K == V.K.SI.T {
     
     public let grid: TileGrid<C, V.T>
@@ -32,15 +30,7 @@ open class TileLattice<C: TileChunk<V.T>,
         
         self.grid = .init(lattice)
         self.store = .init(lattice)
-        
-        super.init()
-        
-        addChild(grid)
-        addChild(store)
     }
-    
-    @available(*, unavailable)
-    required public init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
     
     open func clean(_ chunk: C,
                     _ sieve: V.T.SI,

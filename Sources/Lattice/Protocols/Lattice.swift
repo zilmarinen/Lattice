@@ -7,11 +7,10 @@
 
 import CoreGraphics
 import Deltille
-import SpriteKit
 
-public protocol Lattice: SKNode where G.T.SI == S.SI,
-                                      G.T == S.I,
-                                      V == S.V {
+public protocol Lattice where G.T.SI == S.SI,
+                              G.T == S.I,
+                              V == S.V {
 
     associatedtype G: Grid
     associatedtype S: DataStore
@@ -63,7 +62,6 @@ public extension Lattice {
                     continue
                 }
                 
-                chunk.path = path
                 chunk.isDirty = false
             }
             
