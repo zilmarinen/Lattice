@@ -6,15 +6,14 @@
 //
 
 import Deltille
-import Euclid
-import XCTest
+import Testing
 @testable import Lattice
 
-fileprivate class Lattice: VertexLattice<Chunk, Value> {}
+private class Lattice: VertexLattice<Chunk, Value> {}
 
-fileprivate class Chunk: TileChunk<Triangle> {}
+private class Chunk: TileChunk<Triangle> {}
 
-fileprivate struct Value: DataStoreValue {
+private struct Value: DataStoreValue {
     
     internal typealias T = Hexagon
     
@@ -34,12 +33,13 @@ fileprivate struct Value: DataStoreValue {
     }
 }
 
-@MainActor
-final class TriangleVertexLatticeTests: XCTestCase {
+@MainActor @Suite
+struct TriangleVertexLatticeTests {
     
     // MARK: Data Store
     
-    func testValueStorageAndRetrieval() throws {
+    @Test
+    func testValueStorageAndRetrieval() async {
         
         let lattice = Lattice()
         
@@ -55,13 +55,14 @@ final class TriangleVertexLatticeTests: XCTestCase {
         let result0 = lattice.value(for: vertex0)
         let result1 = lattice.value(for: vertex1)
         
-        XCTAssertEqual(vertex0, result0?.vertex)
-        XCTAssertEqual(vertex0.id, result0?.value)
-        XCTAssertEqual(vertex1, result1?.vertex)
-        XCTAssertEqual(vertex1.id, result1?.value)
+        #expect(vertex0 == result0?.vertex)
+        #expect(vertex0.id == result0?.value)
+        #expect(vertex1 == result1?.vertex)
+        #expect(vertex1.id == result1?.value)
     }
     
-    func testValueDeletion() throws {
+    @Test
+    func testValueDeletion() async {
         
         let lattice = Lattice()
         
@@ -90,16 +91,17 @@ final class TriangleVertexLatticeTests: XCTestCase {
             }
         })
         
-        XCTAssertEqual(0, regions.count)
-        XCTAssertEqual(0, chunks.count)
+        #expect(0 == regions.count)
+        #expect(0 == chunks.count)
         
-        XCTAssertEqual(1, dirtyRegions.count)
-        XCTAssertEqual(3, dirtyChunks.count)
+        #expect(1 == dirtyRegions.count)
+        #expect(3 == dirtyChunks.count)
     }
     
     // MARK: Lattice Slice
     
-    func testLatticeSlice() throws {
+    @Test
+    func testLatticeSlice() async {
         
         let lattice = Lattice()
         
@@ -128,8 +130,8 @@ final class TriangleVertexLatticeTests: XCTestCase {
             
         } ?? []
         
-        XCTAssertEqual(slice?.region.tile, region)
-        XCTAssertEqual(values.count, footprint.count)
-        XCTAssertTrue(vertices.contains(vertex))
+        #expect(slice?.region.tile == region)
+        #expect(values.count == footprint.count)
+        #expect(vertices.contains(vertex))
     }
 }

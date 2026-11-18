@@ -12,17 +12,13 @@ let package = Package(
                  targets: ["Lattice"])
     ],
     dependencies: [
-        .package(path: "../Deltille"),
-        .package(url: "https://github.com/nicklockwood/Euclid.git",
-                 branch: "main")
+        .package(path: "../Deltille")
     ],
     targets: [
         .target(name: "Lattice",
-                dependencies: ["Deltille",
-                               "Euclid"]),
+                dependencies: ["Deltille"]),
         .testTarget(name: "LatticeTests",
                     dependencies: ["Deltille",
-                                   "Euclid",
                                    "Lattice"])
     ]
 )

@@ -6,7 +6,6 @@
 //
 
 import Deltille
-import Euclid
 import Testing
 @testable import Lattice
 
