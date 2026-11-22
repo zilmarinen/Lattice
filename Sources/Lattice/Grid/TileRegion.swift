@@ -36,7 +36,7 @@ public class TileRegion<C: TileChunk<T>,
     }
     
     @available(*, unavailable)
-    required public init(from decoder: any Decoder) throws { fatalError("init(coder:) has not been implemented") }
+    required public init(from decoder: any Decoder) throws { fatalError("init(from:) has not been implemented") }
 }
 
 internal extension TileRegion {

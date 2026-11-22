@@ -1,5 +1,5 @@
 {
-  "originHash" : "19fdde5fd1244cbd1c37fec686f77383fd4c9eeb74c4110eab88e9c2965b830b",
+  "originHash" : "557307e2c592ec830f6fe1ccbe61c8ff707b647e556acf9e51a738c666987002",
   "pins" : [
     {
       "identity" : "euclid",
@@ -16,7 +16,7 @@
       "location" : "https://github.com/apple/swift-collections.git",
       "state" : {
         "branch" : "main",
-        "revision" : "57cf0d71d73b9fe5098f3158c47b2eeec1f1a98f"
+        "revision" : "a807eb67ee7421ba6f1871be1ca6ae2c366b4bd1"
       }
     }
   ],

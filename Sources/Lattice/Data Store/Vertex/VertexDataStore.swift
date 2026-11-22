@@ -39,7 +39,7 @@ public class VertexDataStore<V: DataStoreValue>: DataStoreNode<V.T>,
     }
     
     @available(*, unavailable)
-    required public init(from decoder: any Decoder) throws { fatalError("init(coder:) has not been implemented") }
+    required public init(from decoder: any Decoder) throws { fatalError("init(from:) has not been implemented") }
 }
 
 public extension VertexDataStore {

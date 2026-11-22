@@ -7,15 +7,17 @@
 
 import CoreGraphics
 import Deltille
+import Foundation
 
 open class TileLattice<C: TileChunk<V.T>,
-                       V: DataStoreValue>: Lattice where V.K == V.T,
+                       V: DataStoreValue>: DataStoreNode<V.T>,
+                                           Lattice where V.K == V.T,
                                                          V.K == V.K.SI.T {
     
     public let grid: TileGrid<C, V.T>
     public let store: TileDataStore<V>
     
-    public var lattice: Double {
+    override internal(set) public var lattice: Double {
         
         didSet {
             
@@ -26,11 +28,16 @@ open class TileLattice<C: TileChunk<V.T>,
     
     required public init(_ lattice: Double = 1.0) {
         
-        self.lattice = lattice
-        
         self.grid = .init(lattice)
         self.store = .init(lattice)
+        
+        super.init(.zero,
+                   .default,
+                   lattice)
     }
+    
+    @available(*, unavailable)
+    required public init(from decoder: any Decoder) throws { fatalError("init(from:) has not been implemented") }
     
     open func clean(_ chunk: C,
                     _ sieve: V.T.SI,
