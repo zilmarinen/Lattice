@@ -34,6 +34,8 @@ open class VertexLattice<C: TileChunk<V.T.D>,
         super.init(.zero,
                    .default,
                    lattice)
+        
+        addChild(grid)
     }
     
     @available(*, unavailable)
