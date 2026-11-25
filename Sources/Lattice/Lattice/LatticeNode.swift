@@ -1,5 +1,5 @@
 //
-//  DataStoreNode.swift
+//  LatticeNode.swift
 //  Lattice
 //
 //  Created by Zack Brown on 22/08/2026.
@@ -7,9 +7,7 @@
 
 import Deltille
 
-open class DataStoreNode<T: Tile>: @MainActor Codable,
-                                    Equatable,
-                                    Hashable {
+open class LatticeNode<T: Tile>: @MainActor Codable, Equatable, Hashable {
     
     internal enum CodingKeys: CodingKey {
         
@@ -18,23 +16,23 @@ open class DataStoreNode<T: Tile>: @MainActor Codable,
         case scale
     }
     
-    internal weak var parent: DataStoreNode?
-    internal var children: Set<DataStoreNode> = []
+    internal(set) public weak var parent: LatticeNode?
+    internal var children: Set<LatticeNode> = []
     
     public let tile: T
     public let scale: Scale
-    internal(set) public var lattice: Double
+    public internal(set) var lattice: Double
     
-    internal init(_ tile: T,
-                  _ scale: Scale,
-                  _ lattice: Double) {
-     
+    public init(_ tile: T,
+                _ scale: Scale,
+                _ lattice: Double) {
+        
         self.tile = tile
         self.scale = scale
         self.lattice = lattice
     }
     
-    required public init(from decoder: any Decoder) throws {
+    public required init(from decoder: any Decoder) throws {
         
         let container = try decoder.container(keyedBy: CodingKeys.self)
         
@@ -54,7 +52,7 @@ open class DataStoreNode<T: Tile>: @MainActor Codable,
         
         try container.encode(tile,
                              forKey: .tile)
-                
+        
         try container.encode(scale,
                              forKey: .scale)
         
@@ -62,12 +60,12 @@ open class DataStoreNode<T: Tile>: @MainActor Codable,
                              forKey: .lattice)
     }
     
-    public static func == (lhs: DataStoreNode,
-                           rhs: DataStoreNode) -> Bool {
+    public static func == (lhs: LatticeNode,
+                           rhs: LatticeNode) -> Bool {
         
         lhs.tile == rhs.tile &&
-        lhs.scale == rhs.scale &&
-        lhs.lattice == rhs.lattice
+            lhs.scale == rhs.scale &&
+            lhs.lattice == rhs.lattice
     }
     
     public func hash(into hasher: inout Hasher) {
@@ -78,9 +76,9 @@ open class DataStoreNode<T: Tile>: @MainActor Codable,
     }
 }
 
-internal extension DataStoreNode {
+public extension LatticeNode {
     
-    func addChild(_ node: DataStoreNode) {
+    func addChild(_ node: LatticeNode) {
         
         guard node.parent == nil,
               children.firstIndex(of: node) == nil else { return }

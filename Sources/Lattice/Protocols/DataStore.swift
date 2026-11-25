@@ -39,7 +39,7 @@ public protocol DataStore {
 }
 
 public extension DataStore {
- 
+    
     func region(for tile: T,
                 _ from: Scale) -> R? {
         

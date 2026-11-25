@@ -3,22 +3,14 @@
 
 import PackageDescription
 
-let package = Package(
-    name: "Lattice",
-    platforms: [.macOS(.v15),
-                .iOS(.v17)],
-    products: [
-        .library(name: "Lattice",
-                 targets: ["Lattice"])
-    ],
-    dependencies: [
-        .package(path: "../Deltille")
-    ],
-    targets: [
-        .target(name: "Lattice",
-                dependencies: ["Deltille"]),
-        .testTarget(name: "LatticeTests",
-                    dependencies: ["Deltille",
-                                   "Lattice"])
-    ]
-)
+let package = Package(name: "Lattice",
+                      platforms: [.macOS(.v15),
+                                  .iOS(.v17)],
+                      products: [.library(name: "Lattice",
+                                          targets: ["Lattice"])],
+                      dependencies: [.package(path: "../Deltille")],
+                      targets: [.target(name: "Lattice",
+                                        dependencies: ["Deltille"]),
+                                .testTarget(name: "LatticeTests",
+                                            dependencies: ["Deltille",
+                                                           "Lattice"])])

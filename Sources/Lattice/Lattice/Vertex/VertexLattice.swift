@@ -8,16 +8,12 @@
 import CoreGraphics
 import Deltille
 
-open class VertexLattice<C: TileChunk<V.T.D>,
-                         V: DataStoreValue>: DataStoreNode<V.T.D>,
-                                             Lattice where V.K == V.T.D.V,
-                                                           V.K == V.T.D.SI.V,
-                                                           V.K.T == V.T.D {
-
+open class VertexLattice<C: TileChunk<V.T.D>, V: DataStoreValue>: LatticeNode<V.T.D>, Lattice where V.K == V.T.D.V, V.K == V.T.D.SI.V, V.K.T == V.T.D {
+    
     public let grid: TileGrid<C, V.T.D>
     public let store: VertexDataStore<V>
     
-    override internal(set) public var lattice: Double {
+    override public internal(set) var lattice: Double {
         
         didSet {
             
@@ -26,7 +22,7 @@ open class VertexLattice<C: TileChunk<V.T.D>,
         }
     }
     
-    required public init(_ lattice: Double = 1.0) {
+    public required init(_ lattice: Double = 1.0) {
         
         self.grid = .init(lattice)
         self.store = .init(lattice)
@@ -39,11 +35,14 @@ open class VertexLattice<C: TileChunk<V.T.D>,
     }
     
     @available(*, unavailable)
-    required public init(from decoder: any Decoder) throws { fatalError("init(from:) has not been implemented") }
+    public required init(from _: any Decoder) throws {
+        
+        fatalError("init(from:) has not been implemented")
+    }
     
-    open func clean(_ chunk: C,
-                    _ sieve: V.T.D.SI,
-                    _ wedge: DataStoreWedge<V.K, V>) -> CGPath {
+    open func clean(_: C,
+                    _: V.T.D.SI,
+                    _: DataStoreWedge<V.K, V>) -> CGPath {
         
         fatalError("clean(chunk:sieve:wedge:) has not been implemented")
     }
@@ -53,7 +52,7 @@ public extension VertexLattice {
     
     func propagate(_ keys: Set<V.K>,
                    _ insertion: Bool = false) {
-    
+        
         let tiles = Set(keys.flatMap {
             
             $0.tiles.map { tile in

@@ -7,25 +7,23 @@
 
 import Deltille
 
-public class TileDataStore<V: DataStoreValue>: DataStoreNode<V.T>,
-                                               DataStore where V.K == V.T,
-                                                               V.K == V.T.SI.T {
+public class TileDataStore<V: DataStoreValue>: LatticeNode<V.T>, DataStore where V.K == V.T, V.K == V.T.SI.T {
     
     public typealias C = DataStoreChunk<V.T, V>
     public typealias R = DataStoreRegion<C, V.T, V>
     public typealias T = V.T
     
-    override internal(set) public var lattice: Double {
+    override public internal(set) var lattice: Double {
         
         didSet {
             
-            regions.forEach {
+            for region in regions {
                 
-                $0.lattice = lattice
+                region.lattice = lattice
                 
-                $0.chunks.forEach {
+                for chunk in region.chunks {
                     
-                    $0.lattice = lattice
+                    chunk.lattice = lattice
                 }
             }
         }
@@ -39,11 +37,14 @@ public class TileDataStore<V: DataStoreValue>: DataStoreNode<V.T>,
     }
     
     @available(*, unavailable)
-    required public init(from decoder: any Decoder) throws { fatalError("init(from:) has not been implemented") }
+    public required init(from _: any Decoder) throws {
+        
+        fatalError("init(from:) has not been implemented")
+    }
 }
 
 public extension TileDataStore {
- 
+    
     var regions: [R] {
         
         children.compactMap {
@@ -104,8 +105,8 @@ public extension TileDataStore {
             guard self.value(for: vertex) == nil else { return }
         }
         
-        let partitions = value.footprint.reduce(into: [T : Set<V.K>]()) { result, vertex in
-        
+        let partitions = value.footprint.reduce(into: [T: Set<V.K>]()) { result, vertex in
+            
             let chunk = vertex.transpose(.tile,
                                          .chunk)
             
@@ -163,7 +164,7 @@ public extension TileDataStore {
     
     func wedge(for sieve: T.SI) -> DataStoreWedge<V.K, V> {
         
-        let data = sieve.tiles.reduce(into: [V.K : V]()) { result, tile in
+        let data = sieve.tiles.reduce(into: [V.K: V]()) { result, tile in
             
             result[tile] = value(for: tile)
         }

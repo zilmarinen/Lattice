@@ -4,7 +4,7 @@
 
 - Refactor Data Store types
 
-    - Refactor existing protocols into `DataStoreNode` subclasses  
+    - Refactor existing protocols into `LatticeNode` subclasses  
     - Add typed data stores for `Tile` and `Vertex` 
     
 - Refactor Grid Hierarchy

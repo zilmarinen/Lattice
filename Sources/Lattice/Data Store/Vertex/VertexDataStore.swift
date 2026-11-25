@@ -7,25 +7,23 @@
 
 import Deltille
 
-public class VertexDataStore<V: DataStoreValue>: DataStoreNode<V.T>,
-                                                 DataStore where V.K == V.T.D.V,
-                                                                 V.K == V.T.D.SI.V {
+public class VertexDataStore<V: DataStoreValue>: LatticeNode<V.T>, DataStore where V.K == V.T.D.V, V.K == V.T.D.SI.V {
     
     public typealias C = DataStoreChunk<V.T, V>
     public typealias R = DataStoreRegion<C, V.T, V>
     public typealias T = V.T
     
-    override internal(set) public var lattice: Double {
+    override public internal(set) var lattice: Double {
         
         didSet {
             
-            regions.forEach {
+            for region in regions {
                 
-                $0.lattice = lattice
+                region.lattice = lattice
                 
-                $0.chunks.forEach {
+                for chunk in region.chunks {
                     
-                    $0.lattice = lattice
+                    chunk.lattice = lattice
                 }
             }
         }
@@ -39,11 +37,14 @@ public class VertexDataStore<V: DataStoreValue>: DataStoreNode<V.T>,
     }
     
     @available(*, unavailable)
-    required public init(from decoder: any Decoder) throws { fatalError("init(from:) has not been implemented") }
+    public required init(from _: any Decoder) throws {
+        
+        fatalError("init(from:) has not been implemented")
+    }
 }
 
 public extension VertexDataStore {
- 
+    
     var regions: [R] {
         
         children.compactMap {
@@ -60,7 +61,7 @@ public extension VertexDataStore {
         regions.flatMap { region in
             
             region.chunks.filter { chunk in
-            
+                
                 for vertex in chunk.tile.vertices(.chunk) {
                     
                     let dual = V.T.D(vertex.vector(lattice * 2.0),
@@ -90,13 +91,13 @@ public extension VertexDataStore {
         }
         
         let transposed = Set(footprint.map {
-        
+            
             T($0.vector(lattice),
               lattice * 2.0)
         })
         
         let chunks = transposed.unique(.tile,
-                                  .chunk)
+                                       .chunk)
         
         for hexagon in chunks {
             
@@ -123,8 +124,8 @@ public extension VertexDataStore {
             guard self.value(for: vertex) == nil else { return }
         }
         
-        let partitions = value.footprint.reduce(into: [T : Set<V.K>]()) { result, vertex in
-        
+        let partitions = value.footprint.reduce(into: [T: Set<V.K>]()) { result, vertex in
+            
             let tile = T(vertex.vector(lattice),
                          lattice * 2.0)
             
@@ -167,7 +168,7 @@ public extension VertexDataStore {
                 }
                 
                 for vertex in vertices {
-
+                    
                     chunk.set(value,
                               for: vertex)
                 }
@@ -188,8 +189,8 @@ public extension VertexDataStore {
     
     func wedge(for sieve: T.D.SI) -> DataStoreWedge<V.K, V> {
         
-        let data = sieve.vertices.reduce(into: [V.K : V]()) { result, vertex in
-                    
+        let data = sieve.vertices.reduce(into: [V.K: V]()) { result, vertex in
+            
             result[vertex] = value(for: vertex)
         }
         

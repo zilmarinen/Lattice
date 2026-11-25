@@ -6,8 +6,8 @@
 //
 
 import Deltille
-import Testing
 @testable import Lattice
+import Testing
 
 private class Lattice: VertexLattice<Chunk, Value> {}
 
@@ -33,13 +33,13 @@ private struct Value: DataStoreValue {
     }
 }
 
-@MainActor @Suite
+@MainActor
 struct HexagonVertexLatticeTests {
     
     // MARK: Data Store
     
     @Test
-    func testValueStorageAndRetrieval() async {
+    func valueStorageAndRetrieval() {
         
         let lattice = Lattice()
         
@@ -62,7 +62,7 @@ struct HexagonVertexLatticeTests {
     }
     
     @Test
-    func testValueDeletion() async {
+    func valueDeletion() {
         
         let lattice = Lattice()
         
@@ -77,31 +77,25 @@ struct HexagonVertexLatticeTests {
         lattice.remove([vertex])
         
         let regions = lattice.store.regions
-        let chunks = regions.flatMap {
-            
-            $0.chunks
-        }
+        let chunks = regions.flatMap(\.chunks)
         
         let dirtyRegions = lattice.grid.dirtyRegions
         let dirtyChunks = Set(dirtyRegions.flatMap {
             
-            $0.dirtyChunks.map {
-                
-                $0.tile
-            }
+            $0.dirtyChunks.map(\.tile)
         })
         
-        #expect(0 == regions.count)
-        #expect(0 == chunks.count)
+        #expect(regions.count == 0)
+        #expect(chunks.count == 0)
         
-        #expect(1 == dirtyRegions.count)
-        #expect(1 == dirtyChunks.count)
+        #expect(dirtyRegions.count == 1)
+        #expect(dirtyChunks.count == 1)
     }
     
     // MARK: Lattice Slice
     
     @Test
-    func testLatticeSlice() async {
+    func latticeSlice() {
         
         let lattice = Lattice()
         
@@ -118,17 +112,9 @@ struct HexagonVertexLatticeTests {
         
         let slice = lattice.slice(for: region)
         
-        let vertices = slice?.chunks.flatMap {
-            
-            $0.data.keys
-            
-        } ?? []
+        let vertices = slice?.chunks.flatMap(\.data.keys) ?? []
         
-        let values = slice?.chunks.flatMap {
-            
-            $0.data.values
-            
-        } ?? []
+        let values = slice?.chunks.flatMap(\.data.values) ?? []
         
         #expect(slice?.region.tile == region)
         #expect(values.count == footprint.count)

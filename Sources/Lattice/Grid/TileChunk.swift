@@ -7,19 +7,21 @@
 
 import Deltille
 
-open class TileChunk<T: Tile>: DataStoreNode<T>,
-                               Soilable {
+open class TileChunk<T: Tile>: LatticeNode<T>, Soilable {
     
-    internal(set) public var isDirty: Bool = false
+    public internal(set) var isDirty: Bool = false
     
-    required public init(_ tile: T,
+    public required init(_ tile: T,
                          _ lattice: Double) {
-
+        
         super.init(tile,
                    .chunk,
                    lattice)
     }
     
     @available(*, unavailable)
-    required public init(from decoder: any Decoder) throws { fatalError("init(from:) has not been implemented") }
+    public required init(from _: any Decoder) throws {
+        
+        fatalError("init(from:) has not been implemented")
+    }
 }

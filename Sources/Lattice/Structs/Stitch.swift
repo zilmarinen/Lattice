@@ -7,9 +7,8 @@
 
 import Deltille
 
-public struct Stitch<T: Tile,
-                     V: DataStoreValue> {
+public struct Stitch<T: Tile, V: DataStoreValue> {
     
     public let tile: T
-    public let values: [T.V : V]
+    public let values: [T.V: V]
 }

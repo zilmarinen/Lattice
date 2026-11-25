@@ -8,10 +8,8 @@
 import CoreGraphics
 import Deltille
 
-public protocol Lattice where G.T.SI == S.SI,
-                              G.T == S.I,
-                              V == S.V {
-
+public protocol Lattice where G.T.SI == S.SI, G.T == S.I, V == S.V {
+    
     associatedtype G: Grid
     associatedtype S: DataStore
     associatedtype SL: Slice
@@ -19,7 +17,7 @@ public protocol Lattice where G.T.SI == S.SI,
     
     var grid: G { get }
     var store: S { get }
-
+    
     func clean()
     func clean(_ chunk: G.C,
                _ sieve: S.SI,
@@ -29,7 +27,7 @@ public protocol Lattice where G.T.SI == S.SI,
                    _ insertion: Bool)
     
     func remove(_ keys: Set<V.K>)
-
+    
     func set(_ value: V)
     
     func slice(for tile: G.T) -> SL?
@@ -40,7 +38,7 @@ public protocol Lattice where G.T.SI == S.SI,
 public extension Lattice {
     
     func clean() {
-
+        
         var emptyRegions: [G.R] = []
         
         for region in grid.dirtyRegions {
@@ -65,9 +63,9 @@ public extension Lattice {
                 chunk.isDirty = false
             }
             
-            emptyChunks.forEach {
+            for emptyChunk in emptyChunks {
                 
-                $0.removeFromParent()
+                emptyChunk.removeFromParent()
             }
             
             region.isDirty = false
@@ -77,9 +75,9 @@ public extension Lattice {
             emptyRegions.append(region)
         }
         
-        emptyRegions.forEach {
+        for emptyRegion in emptyRegions {
             
-            $0.removeFromParent()
+            emptyRegion.removeFromParent()
         }
     }
     
@@ -111,7 +109,7 @@ public extension Lattice {
     }
     
     func value(for key: V.K) -> V? {
-    
+        
         store.value(for: key)
     }
 }

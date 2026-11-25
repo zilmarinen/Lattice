@@ -7,36 +7,37 @@
 
 import Deltille
 
-public class TileRegion<C: TileChunk<T>,
-                        T: Tile>: DataStoreNode<T>,
-                                  Soilable {
+public class TileRegion<C: TileChunk<T>, T: Tile>: LatticeNode<T>, Soilable {
     
-    internal(set) public var isDirty: Bool = false
+    public internal(set) var isDirty: Bool = false
     
-    override internal(set) public var lattice: Double {
-            
-        didSet {
+    override public internal(set) var lattice: Double {
         
-            chunks.forEach {
+        didSet {
+            
+            for chunk in chunks {
                 
-                $0.lattice = lattice
-                $0.becomeDirty()
+                chunk.lattice = lattice
+                chunk.becomeDirty()
             }
             
             becomeDirty()
         }
     }
     
-    required public init(_ tile: T,
+    public required init(_ tile: T,
                          _ lattice: Double) {
-
+        
         super.init(tile,
                    .region,
                    lattice)
     }
     
     @available(*, unavailable)
-    required public init(from decoder: any Decoder) throws { fatalError("init(from:) has not been implemented") }
+    public required init(from _: any Decoder) throws {
+        
+        fatalError("init(from:) has not been implemented")
+    }
 }
 
 internal extension TileRegion {
@@ -51,10 +52,7 @@ internal extension TileRegion {
     
     var dirtyChunks: [C] {
         
-        chunks.filter {
-            
-            $0.isDirty
-        }
+        chunks.filter(\.isDirty)
     }
     
     var isEmpty: Bool {

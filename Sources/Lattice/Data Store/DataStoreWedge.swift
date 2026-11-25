@@ -7,10 +7,9 @@
 
 import Deltille
 
-public struct DataStoreWedge<K: Coordinate,
-                             V: DataStoreValue>: Wedge {
+public struct DataStoreWedge<K: Coordinate, V: DataStoreValue>: Wedge {
     
-    public let data: [K : V]
+    public let data: [K: V]
 }
 
 public extension DataStoreWedge {
@@ -19,17 +18,17 @@ public extension DataStoreWedge {
                S: Sieve>(_ sieve: S) -> Weave<T, V> where K == T.V,
                                                           S == T.SI {
         
-        let data = sieve.tiles.reduce(into: [T : Stitch<T, V>]()) { result, tile in
+        let data = sieve.tiles.reduce(into: [T: Stitch<T, V>]()) { result, tile in
             
-            let values = tile.vertices(.tile).reduce(into: [T.V : V]()) { result, vertex in
+            let values = tile.vertices(.tile).reduce(into: [T.V: V]()) { result, vertex in
                 
                 guard let value = self.data[vertex] else { return }
                 
                 result[vertex] = value
             }
-
+            
             guard !values.isEmpty else { return }
-
+            
             result[tile] = .init(tile: tile,
                                  values: values)
         }

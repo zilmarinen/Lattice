@@ -7,9 +7,7 @@
 
 import Deltille
 
-public protocol DataStoreValue: Codable,
-                                Hashable,
-                                Sendable {
+public protocol DataStoreValue: Codable, Hashable, Sendable {
     
     associatedtype K: Coordinate
     associatedtype T: Tile

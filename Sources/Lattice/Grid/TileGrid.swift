@@ -7,32 +7,33 @@
 
 import Deltille
 
-public class TileGrid<C: TileChunk<T>,
-                      T: Tile>: DataStoreNode<T>,
-                                Grid {
+public class TileGrid<C: TileChunk<T>, T: Tile>: LatticeNode<T>, Grid {
     
     public typealias R = TileRegion<C, T>
     
-    override internal(set) public var lattice: Double {
+    override public internal(set) var lattice: Double {
         
         didSet {
             
-            regions.forEach {
+            for region in regions {
                 
-                $0.lattice = lattice
+                region.lattice = lattice
             }
         }
     }
     
-    required public init(_ lattice: Double) {
-
+    public required init(_ lattice: Double) {
+        
         super.init(.zero,
                    .default,
                    lattice)
     }
     
     @available(*, unavailable)
-    required public init(from decoder: any Decoder) throws { fatalError("init(from:) has not been implemented") }
+    public required init(from _: any Decoder) throws {
+        
+        fatalError("init(from:) has not been implemented")
+    }
 }
 
 public extension TileGrid {
@@ -47,10 +48,7 @@ public extension TileGrid {
     
     var dirtyRegions: [R] {
         
-        regions.filter {
-            
-            $0.isDirty
-        }
+        regions.filter(\.isDirty)
     }
 }
 
@@ -81,8 +79,8 @@ public extension TileGrid {
     func propagate(_ keys: Set<T>,
                    _ insertion: Bool = false) {
         
-        let partitions = keys.reduce(into: [T : Set<T>]()) { result, tile in
-        
+        let partitions = keys.reduce(into: [T: Set<T>]()) { result, tile in
+            
             let region = tile.transpose(.chunk,
                                         .region)
             
