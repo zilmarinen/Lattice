@@ -6,9 +6,8 @@
 //
 
 import Deltille
-import Euclid
-import Testing
 @testable import Lattice
+import Testing
 
 private class DataStore: VertexDataStore<Value> {}
 
@@ -32,13 +31,13 @@ private struct Value: DataStoreValue {
     }
 }
 
-@MainActor @Suite
+@MainActor
 struct HexagonVertexDataStoreTests {
     
     // MARK: Data Store
     
     @Test
-    func testValueStorageAndRetrieval() async {
+    func valueStorageAndRetrieval() {
         
         let dataStore = DataStore()
         
@@ -59,7 +58,7 @@ struct HexagonVertexDataStoreTests {
     }
     
     @Test
-    func testValueDeletion() async {
+    func valueDeletion() {
         
         let dataStore = DataStore()
         
@@ -74,22 +73,19 @@ struct HexagonVertexDataStoreTests {
         dataStore.remove([vertex])
         
         let regions = dataStore.regions
-        let chunks = regions.flatMap {
-            
-            $0.chunks
-        }
+        let chunks = regions.flatMap(\.chunks)
         
-        #expect(0 == regions.count)
-        #expect(0 == chunks.count)
+        #expect(regions.count == 0)
+        #expect(chunks.count == 0)
     }
     
     // MARK: Wedge
     
     @Test
-    func testWedge() async {
-
+    func testWedge() {
+        
         let dataStore = DataStore()
-
+        
         let tile = Hexagon(15, -6, -9)
         let vertex = Hexagon.Vertex(15, -6, -10)
         let chunk = tile.transpose(.tile,
@@ -100,14 +96,11 @@ struct HexagonVertexDataStoreTests {
         dataStore.set(.init(vertex: vertex,
                             value: vertex.id,
                             footprint: footprint))
-
+        
         let wedge = dataStore.wedge(for: chunk.sieve(.chunk))
         
-        let vertices = Set(wedge.data.map {
-
-            $0.value.vertex
-        })
-
+        let vertices = Set(wedge.data.map(\.value.vertex))
+        
         #expect(wedge.data.count == footprint.count)
         #expect(vertices.contains(vertex))
         #expect(wedge.value(for: vertex)?.value == vertex.id)
@@ -116,10 +109,10 @@ struct HexagonVertexDataStoreTests {
     // MARK: Weave
     
     @Test
-    func testWeave() async {
+    func testWeave() {
         
         let dataStore = DataStore()
-
+        
         let tile = Hexagon(15, -6, -9)
         let vertex = Hexagon.Vertex(15, -6, -10)
         let chunk = tile.transpose(.tile,
@@ -130,7 +123,7 @@ struct HexagonVertexDataStoreTests {
         dataStore.set(.init(vertex: vertex,
                             value: vertex.id,
                             footprint: footprint))
-
+        
         let wedge = dataStore.wedge(for: chunk.sieve(.chunk))
         let weave = wedge.weave(chunk.sieve(.chunk))
         

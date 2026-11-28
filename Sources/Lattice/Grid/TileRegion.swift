@@ -6,42 +6,38 @@
 //
 
 import Deltille
-import SpriteKit
 
-public class TileRegion<C: TileChunk<T>,
-                        T: Tile>: SKNode,
-                                  @MainActor Codable,
-                                  Soilable {
-       
-    internal(set) public var isDirty: Bool = false
-
-    public let tile: T
-    internal(set) public var lattice: Double {
+public class TileRegion<C: TileChunk<T>, T: Tile>: LatticeNode<T>, Soilable {
+    
+    public internal(set) var isDirty: Bool = false
+    
+    override public var lattice: Double {
         
         didSet {
-        
-            chunks.forEach {
+            
+            for chunk in chunks {
                 
-                $0.lattice = lattice
+                chunk.lattice = lattice
+                chunk.becomeDirty()
             }
             
             becomeDirty()
         }
     }
-
-    required public init(_ tile: T,
+    
+    public required init(_ tile: T,
                          _ lattice: Double) {
-
-        self.tile = tile
-        self.lattice = lattice
-
-        super.init()
         
-        update()
+        super.init(tile,
+                   .region,
+                   lattice)
     }
-
+    
     @available(*, unavailable)
-    required public init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+    public required init(from _: any Decoder) throws {
+        
+        fatalError("init(from:) has not been implemented")
+    }
 }
 
 internal extension TileRegion {
@@ -56,10 +52,7 @@ internal extension TileRegion {
     
     var dirtyChunks: [C] {
         
-        chunks.filter {
-            
-            $0.isDirty
-        }
+        chunks.filter(\.isDirty)
     }
     
     var isEmpty: Bool {
@@ -80,19 +73,5 @@ internal extension TileRegion {
             
             $0.tile == chunk
         }
-    }
-}
-
-private extension TileRegion {
-    
-    func update() {
-        
-        name = tile.id
-        
-        let origin = tile.transpose(.region,
-                                    .tile)
-        
-        position = .init(origin.vertex,
-                         lattice)
     }
 }

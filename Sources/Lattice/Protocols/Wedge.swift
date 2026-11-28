@@ -12,7 +12,7 @@ public protocol Wedge {
     associatedtype K: Coordinate
     associatedtype V: DataStoreValue
     
-    var data: [K : V] { get }
+    var data: [K: V] { get }
     
     var isEmpty: Bool { get }
     

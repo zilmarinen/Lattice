@@ -4,7 +4,7 @@
 
 - Refactor Data Store types
 
-    - Refactor existing protocols into `DataStoreNode` subclasses  
+    - Refactor existing protocols into `LatticeNode` subclasses  
     - Add typed data stores for `Tile` and `Vertex` 
     
 - Refactor Grid Hierarchy
@@ -19,8 +19,6 @@
 - Introduce variable lattice sizing 
     
 - Remove reliance on RealityKit
-
-- Add support for SpriteKit
 
 ## [0.1.0](https://github.com/zilmarinen/Lattice/releases/tag/0.1.0) (13/09/2025)
 

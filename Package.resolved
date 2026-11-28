@@ -1,6 +1,15 @@
 {
-  "originHash" : "19fdde5fd1244cbd1c37fec686f77383fd4c9eeb74c4110eab88e9c2965b830b",
+  "originHash" : "1043de6721b822448cb52bbbc9b2e5459788ed88a68e7978b70804585220fac3",
   "pins" : [
+    {
+      "identity" : "deltille",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/zilmarinen/Deltille.git",
+      "state" : {
+        "branch" : "main",
+        "revision" : "9376fd9462f2413a43c5dd7647891723d00c2bfa"
+      }
+    },
     {
       "identity" : "euclid",
       "kind" : "remoteSourceControl",
@@ -16,7 +25,7 @@
       "location" : "https://github.com/apple/swift-collections.git",
       "state" : {
         "branch" : "main",
-        "revision" : "57cf0d71d73b9fe5098f3158c47b2eeec1f1a98f"
+        "revision" : "a807eb67ee7421ba6f1871be1ca6ae2c366b4bd1"
       }
     }
   ],

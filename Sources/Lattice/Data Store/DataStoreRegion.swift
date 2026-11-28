@@ -6,13 +6,10 @@
 //
 
 import Deltille
-import SpriteKit
 
-public class DataStoreRegion<C: DataStoreChunk<T, V>,
-                             T: Tile,
-                             V: DataStoreValue>: DataStoreNode<T> {
+public class DataStoreRegion<C: DataStoreChunk<T, V>, T: Tile, V: DataStoreValue>: LatticeNode<T> {
     
-    required internal init(_ tile: T,
+    internal required init(_ tile: T,
                            _ lattice: Double = 1.0) {
         
         super.init(tile,
@@ -20,11 +17,8 @@ public class DataStoreRegion<C: DataStoreChunk<T, V>,
                    lattice)
     }
     
-    @available(*, unavailable)
-    required public init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
-    
-    required public init(from decoder: any Decoder) throws {
-         
+    public required init(from decoder: any Decoder) throws {
+        
         try super.init(from: decoder)
     }
 }
@@ -46,7 +40,7 @@ internal extension DataStoreRegion {
 }
 
 internal extension DataStoreRegion {
- 
+    
     func chunk(for tile: T,
                _ from: Scale) -> C? {
         

@@ -7,36 +7,33 @@
 
 import Deltille
 
-public struct LatticeSlice<C: TileChunk<T>,
-                           P: Tile,
-                           T: Tile,
-                           V: DataStoreValue>: @MainActor Codable, Slice {
+public struct LatticeSlice<C: TileChunk<T>, P: Tile, T: Tile, V: DataStoreValue>: @MainActor Codable, Slice {
     
     public let chunks: [DataStoreChunk<P, V>]
     public let region: TileRegion<C, T>
 }
 
 public extension LatticeSlice {
- 
+    
     var isEmpty: Bool {
         
         chunks.isEmpty
     }
 }
 
+@MainActor
 public extension LatticeSlice {
     
-    @MainActor
     func remove(keys: Set<V.K>) {
         
-        chunks.forEach {
+        for chunk in chunks {
             
-            $0.remove(keys)
+            chunk.remove(keys)
         }
         
-        region.chunks.forEach {
+        for chunk in region.chunks {
             
-            $0.becomeDirty()
+            chunk.becomeDirty()
         }
         
         region.becomeDirty()

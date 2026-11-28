@@ -5,9 +5,7 @@
 //  Created by Zack Brown on 28/08/2026.
 //
 
-import SpriteKit
-
-internal protocol Soilable: SKNode {
+internal protocol Soilable: AnyObject {
     
     var isDirty: Bool { get set }
     

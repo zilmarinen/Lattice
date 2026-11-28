@@ -6,9 +6,8 @@
 //
 
 import Deltille
-import Euclid
-import Testing
 @testable import Lattice
+import Testing
 
 private class DataStore: TileDataStore<Value> {}
 
@@ -32,13 +31,13 @@ private struct Value: DataStoreValue {
     }
 }
 
-@MainActor @Suite
+@MainActor
 struct HexagonDataStoreTests {
     
     // MARK: Data Store
     
     @Test
-    func testValueStorageAndRetrieval() async {
+    func valueStorageAndRetrieval() {
         
         let dataStore = DataStore()
         
@@ -61,7 +60,7 @@ struct HexagonDataStoreTests {
     }
     
     @Test
-    func testValueDeletion() async {
+    func valueDeletion() {
         
         let dataStore = DataStore()
         
@@ -76,38 +75,32 @@ struct HexagonDataStoreTests {
         dataStore.remove([tile])
         
         let regions = dataStore.regions
-        let chunks = regions.flatMap {
-            
-            $0.chunks
-        }
+        let chunks = regions.flatMap(\.chunks)
         
-        #expect(0 == regions.count)
-        #expect(0 == chunks.count)
+        #expect(regions.count == 0)
+        #expect(chunks.count == 0)
     }
     
     // MARK: Wedge
     
     @Test
-    func testWedge() async {
-
+    func testWedge() {
+        
         let dataStore = DataStore()
-
+        
         let tile = Hexagon(15, -6, -9)
         let chunk = tile.transpose(.tile,
                                    .chunk)
-
+        
         let footprint = Set(tile.adjacent + [tile])
-
+        
         dataStore.set(.init(vertex: tile,
                             value: tile.id,
                             footprint: footprint))
-
+        
         let wedge = dataStore.wedge(for: chunk.sieve(.chunk))
         
-        let tiles = wedge.data.map {
-            
-            $0.value.vertex
-        }
+        let tiles = wedge.data.map(\.value.vertex)
         
         #expect(wedge.data.count == footprint.count)
         #expect(tiles.contains(tile))

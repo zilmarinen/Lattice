@@ -6,15 +6,14 @@
 //
 
 import Deltille
-import Euclid
-import XCTest
 @testable import Lattice
+import Testing
 
-fileprivate class Lattice: VertexLattice<Chunk, Value> {}
+private class Lattice: VertexLattice<Chunk, Value> {}
 
-fileprivate class Chunk: TileChunk<Triangle> {}
+private class Chunk: TileChunk<Triangle> {}
 
-fileprivate struct Value: DataStoreValue {
+private struct Value: DataStoreValue {
     
     internal typealias T = Hexagon
     
@@ -35,11 +34,12 @@ fileprivate struct Value: DataStoreValue {
 }
 
 @MainActor
-final class TriangleVertexLatticeTests: XCTestCase {
+struct TriangleVertexLatticeTests {
     
     // MARK: Data Store
     
-    func testValueStorageAndRetrieval() throws {
+    @Test
+    func valueStorageAndRetrieval() {
         
         let lattice = Lattice()
         
@@ -55,13 +55,14 @@ final class TriangleVertexLatticeTests: XCTestCase {
         let result0 = lattice.value(for: vertex0)
         let result1 = lattice.value(for: vertex1)
         
-        XCTAssertEqual(vertex0, result0?.vertex)
-        XCTAssertEqual(vertex0.id, result0?.value)
-        XCTAssertEqual(vertex1, result1?.vertex)
-        XCTAssertEqual(vertex1.id, result1?.value)
+        #expect(vertex0 == result0?.vertex)
+        #expect(vertex0.id == result0?.value)
+        #expect(vertex1 == result1?.vertex)
+        #expect(vertex1.id == result1?.value)
     }
     
-    func testValueDeletion() throws {
+    @Test
+    func valueDeletion() {
         
         let lattice = Lattice()
         
@@ -76,30 +77,25 @@ final class TriangleVertexLatticeTests: XCTestCase {
         lattice.remove([vertex])
         
         let regions = lattice.store.regions
-        let chunks = regions.flatMap {
-            
-            $0.chunks
-        }
+        let chunks = regions.flatMap(\.chunks)
         
         let dirtyRegions = lattice.grid.dirtyRegions
         let dirtyChunks = Set(dirtyRegions.flatMap {
             
-            $0.dirtyChunks.map {
-                
-                $0.tile
-            }
+            $0.dirtyChunks.map(\.tile)
         })
         
-        XCTAssertEqual(0, regions.count)
-        XCTAssertEqual(0, chunks.count)
+        #expect(regions.count == 0)
+        #expect(chunks.count == 0)
         
-        XCTAssertEqual(1, dirtyRegions.count)
-        XCTAssertEqual(3, dirtyChunks.count)
+        #expect(dirtyRegions.count == 1)
+        #expect(dirtyChunks.count == 3)
     }
     
     // MARK: Lattice Slice
     
-    func testLatticeSlice() throws {
+    @Test
+    func latticeSlice() {
         
         let lattice = Lattice()
         
@@ -116,20 +112,12 @@ final class TriangleVertexLatticeTests: XCTestCase {
         
         let slice = lattice.slice(for: region)
         
-        let vertices = slice?.chunks.flatMap {
-            
-            $0.data.keys
-            
-        } ?? []
+        let vertices = slice?.chunks.flatMap(\.data.keys) ?? []
         
-        let values = slice?.chunks.flatMap {
-            
-            $0.data.values
-            
-        } ?? []
+        let values = slice?.chunks.flatMap(\.data.values) ?? []
         
-        XCTAssertEqual(slice?.region.tile, region)
-        XCTAssertEqual(values.count, footprint.count)
-        XCTAssertTrue(vertices.contains(vertex))
+        #expect(slice?.region.tile == region)
+        #expect(values.count == footprint.count)
+        #expect(vertices.contains(vertex))
     }
 }
