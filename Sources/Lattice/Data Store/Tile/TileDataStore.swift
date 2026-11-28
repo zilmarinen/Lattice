@@ -13,7 +13,7 @@ public class TileDataStore<V: DataStoreValue>: LatticeNode<V.T>, DataStore where
     public typealias R = DataStoreRegion<C, V.T, V>
     public typealias T = V.T
     
-    override public internal(set) var lattice: Double {
+    override public var lattice: Double {
         
         didSet {
             

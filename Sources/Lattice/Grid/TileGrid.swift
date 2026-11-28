@@ -11,7 +11,7 @@ public class TileGrid<C: TileChunk<T>, T: Tile>: LatticeNode<T>, Grid {
     
     public typealias R = TileRegion<C, T>
     
-    override public internal(set) var lattice: Double {
+    override public var lattice: Double {
         
         didSet {
             

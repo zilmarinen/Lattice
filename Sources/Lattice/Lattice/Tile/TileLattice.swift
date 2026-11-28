@@ -14,7 +14,7 @@ open class TileLattice<C: TileChunk<V.T>, V: DataStoreValue>: LatticeNode<V.T>, 
     public let grid: TileGrid<C, V.T>
     public let store: TileDataStore<V>
     
-    override public internal(set) var lattice: Double {
+    override public var lattice: Double {
         
         didSet {
             

@@ -13,7 +13,7 @@ open class VertexLattice<C: TileChunk<V.T.D>, V: DataStoreValue>: LatticeNode<V.
     public let grid: TileGrid<C, V.T.D>
     public let store: VertexDataStore<V>
     
-    override public internal(set) var lattice: Double {
+    override public var lattice: Double {
         
         didSet {
             

@@ -11,7 +11,7 @@ public class TileRegion<C: TileChunk<T>, T: Tile>: LatticeNode<T>, Soilable {
     
     public internal(set) var isDirty: Bool = false
     
-    override public internal(set) var lattice: Double {
+    override public var lattice: Double {
         
         didSet {
             

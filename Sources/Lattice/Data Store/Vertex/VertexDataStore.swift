@@ -13,7 +13,7 @@ public class VertexDataStore<V: DataStoreValue>: LatticeNode<V.T>, DataStore whe
     public typealias R = DataStoreRegion<C, V.T, V>
     public typealias T = V.T
     
-    override public internal(set) var lattice: Double {
+    override public var lattice: Double {
         
         didSet {
             

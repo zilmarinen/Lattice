@@ -21,7 +21,7 @@ open class LatticeNode<T: Tile>: @MainActor Codable, Equatable, Hashable {
     
     public let tile: T
     public let scale: Scale
-    public internal(set) var lattice: Double
+    open var lattice: Double
     
     public init(_ tile: T,
                 _ scale: Scale,
