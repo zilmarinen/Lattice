@@ -25,6 +25,26 @@ public protocol Grid {
     func chunk(for tile: T,
                _ from: Scale) -> C?
     
+    func merge(_ region: R)
+    
     func propagate(_ keys: Set<T>,
                    _ insertion: Bool)
+}
+
+public extension Grid {
+    
+    func merge(_ region: TileRegion<C, T>) {
+        
+        let candidate = self.region(for: region.tile,
+                                    .region) ?? .init(region.tile,
+                                                      lattice)
+        
+        for chunk in region.chunks {
+            
+            guard candidate.chunk(for: chunk.tile,
+                                  .chunk) == nil else { continue }
+            
+            candidate.addChild(chunk)
+        }
+    }
 }

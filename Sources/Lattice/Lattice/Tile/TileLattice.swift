@@ -51,6 +51,13 @@ open class TileLattice<C: TileChunk<V.T>, V: DataStoreValue>: LatticeNode<V.T>, 
 
 public extension TileLattice {
     
+    func merge(_ slice: SL) {
+        
+        store.merge(slice.chunks)
+        
+        grid.merge(slice.region)
+    }
+    
     func propagate(_ keys: Set<V.K>,
                    _ insertion: Bool = false) {
         

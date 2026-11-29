@@ -57,6 +57,11 @@ internal extension DataStoreChunk {
 
 internal extension DataStoreChunk {
     
+    func merge(_ other: DataStoreChunk) {
+            
+        data.merge(other.data) { (current, _) in current }
+    }
+    
     func remove(_ keys: Set<V.K>) {
         
         for key in keys {

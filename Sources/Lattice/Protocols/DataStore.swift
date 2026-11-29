@@ -29,6 +29,8 @@ public protocol DataStore {
     
     func chunks(intersecting tile: I) -> [C]
     
+    func merge(_ chunks: [C])
+    
     func remove(_ keys: Set<V.K>)
     
     func set(_ value: V)
@@ -60,5 +62,26 @@ public extension DataStore {
         
         return region.chunk(for: tile,
                             from)
+    }
+    
+    func merge(_ chunks: [C]) {
+        
+        for chunk in chunks {
+            
+            let region = self.region(for: chunk.tile,
+                                     .chunk) ?? .init(chunk.tile.transpose(.chunk,
+                                                                           .region),
+                                                      lattice)
+            
+            guard let candidate = region.chunk(for: chunk.tile,
+                                               .chunk) else {
+                
+                region.addChild(chunk)
+                
+                continue
+            }
+            
+            candidate.merge(chunk)
+        }
     }
 }

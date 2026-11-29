@@ -23,6 +23,8 @@ public protocol Lattice where G.T.SI == S.SI, G.T == S.I, V == S.V {
                _ sieve: S.SI,
                _ wedge: S.W) -> CGPath
     
+    func merge(_ slice: SL)
+    
     func propagate(_ keys: Set<V.K>,
                    _ insertion: Bool)
     

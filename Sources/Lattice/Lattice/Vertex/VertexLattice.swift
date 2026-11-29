@@ -50,6 +50,13 @@ open class VertexLattice<C: TileChunk<V.T.D>, V: DataStoreValue>: LatticeNode<V.
 
 public extension VertexLattice {
     
+    func merge(_ slice: SL) {
+        
+        store.merge(slice.chunks)
+        
+        grid.merge(slice.region)
+    }
+    
     func propagate(_ keys: Set<V.K>,
                    _ insertion: Bool = false) {
         
