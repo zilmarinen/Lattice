@@ -5,16 +5,17 @@
 //  Created by Zack Brown on 28/08/2026.
 //
 
-import CoreGraphics
 import Deltille
 import Foundation
+import Proscenium
 
-open class TileLattice<C: TileChunk<V.T>, V: DataStoreValue>: LatticeNode<V.T>, Lattice where V.K == V.T, V.K == V.K.SI.T {
+@MainActor
+open class TileLattice<C: TileChunk<V.T>, V: DataStoreValue>: Node, Lattice where V.K == V.T, V.K == V.K.SI.T {
     
     public let grid: TileGrid<C, V.T>
     public let store: TileDataStore<V>
     
-    override public var lattice: Double {
+    public var lattice: Double {
         
         didSet {
             
@@ -25,25 +26,19 @@ open class TileLattice<C: TileChunk<V.T>, V: DataStoreValue>: LatticeNode<V.T>, 
     
     public required init(_ lattice: Double = 1.0) {
         
+        self.lattice = lattice
+        
         self.grid = .init(lattice)
         self.store = .init(lattice)
         
-        super.init(.zero,
-                   .default,
-                   lattice)
+        super.init()
         
-        addChild(grid)
-    }
-    
-    @available(*, unavailable)
-    public required init(from _: any Decoder) throws {
-        
-        fatalError("init(from:) has not been implemented")
+        add(child: grid)
     }
     
     open func clean(_: C,
                     _: V.T.SI,
-                    _: DataStoreWedge<V.K, V>) -> CGPath {
+                    _: DataStoreWedge<V.K, V>) -> String {
         
         fatalError("clean(chunk:sieve:wedge:) has not been implemented")
     }

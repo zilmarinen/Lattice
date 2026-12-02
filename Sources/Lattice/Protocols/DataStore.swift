@@ -7,6 +7,7 @@
 
 import Deltille
 
+@MainActor
 public protocol DataStore {
     
     associatedtype C: DataStoreChunk<T, V>
@@ -50,7 +51,7 @@ public extension DataStore {
         
         return regions.first {
             
-            $0.tile == region
+            $0.boundingVolume.tile == region
         }
     }
     
@@ -68,15 +69,15 @@ public extension DataStore {
         
         for chunk in chunks {
             
-            let region = self.region(for: chunk.tile,
-                                     .chunk) ?? .init(chunk.tile.transpose(.chunk,
-                                                                           .region),
-                                                      lattice)
+            let region = region(for: chunk.boundingVolume.tile,
+                                .chunk) ?? .init(chunk.boundingVolume.tile.transpose(.chunk,
+                                                                                     .region),
+                                                 lattice)
             
-            guard let candidate = region.chunk(for: chunk.tile,
+            guard let candidate = region.chunk(for: chunk.boundingVolume.tile,
                                                .chunk) else {
                 
-                region.addChild(chunk)
+                region.add(child: chunk)
                 
                 continue
             }

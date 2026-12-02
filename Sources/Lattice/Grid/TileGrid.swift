@@ -6,33 +6,38 @@
 //
 
 import Deltille
+import Proscenium
 
-public class TileGrid<C: TileChunk<T>, T: Tile>: LatticeNode<T>, Grid {
+@MainActor
+public class TileGrid<C: TileChunk<T>, T: Tile>: Node, Grid {
     
     public typealias R = TileRegion<C, T>
     
-    override public var lattice: Double {
+    public var lattice: Double {
         
         didSet {
             
             for region in regions {
                 
-                region.lattice = lattice
+                region.boundingVolume.lattice = lattice
+                
+                for chunk in region.chunks {
+                    
+                    chunk.boundingVolume.lattice = lattice
+                    
+                    chunk.soilable.becomeDirty()
+                }
+                
+                region.soilable.becomeDirty()
             }
         }
     }
     
     public required init(_ lattice: Double) {
         
-        super.init(.zero,
-                   .default,
-                   lattice)
-    }
-    
-    @available(*, unavailable)
-    public required init(from _: any Decoder) throws {
+        self.lattice = lattice
         
-        fatalError("init(from:) has not been implemented")
+        super.init()
     }
 }
 
@@ -48,7 +53,7 @@ public extension TileGrid {
     
     var dirtyRegions: [R] {
         
-        regions.filter(\.isDirty)
+        regions.filter(\.soilable.isDirty)
     }
 }
 
@@ -62,7 +67,7 @@ public extension TileGrid {
         
         return regions.first {
             
-            $0.tile == region
+            $0.boundingVolume.tile == region
         }
     }
     
@@ -103,9 +108,9 @@ public extension TileGrid {
                     guard let chunk = region?.chunk(for: triangle,
                                                     .chunk) else { continue }
                     
-                    chunk.becomeDirty()
+                    chunk.soilable.becomeDirty()
                     
-                    region?.becomeDirty()
+                    region?.soilable.becomeDirty()
                     
                     continue
                 }
@@ -121,17 +126,17 @@ public extension TileGrid {
                 
                 if region.parent == nil {
                     
-                    addChild(region)
+                    add(child: region)
                 }
                 
                 if chunk.parent == nil {
                     
-                    region.addChild(chunk)
+                    region.add(child: chunk)
                 }
                 
-                chunk.becomeDirty()
+                chunk.soilable.becomeDirty()
                 
-                region.becomeDirty()
+                region.soilable.becomeDirty()
             }
         }
     }

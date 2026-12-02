@@ -5,15 +5,16 @@
 //  Created by Zack Brown on 28/08/2026.
 //
 
-import CoreGraphics
 import Deltille
+import Proscenium
 
-open class VertexLattice<C: TileChunk<V.T.D>, V: DataStoreValue>: LatticeNode<V.T.D>, Lattice where V.K == V.T.D.V, V.K == V.T.D.SI.V, V.K.T == V.T.D {
+@MainActor
+open class VertexLattice<C: TileChunk<V.T.D>, V: DataStoreValue>: Node, Lattice where V.K == V.T.D.V, V.K == V.T.D.SI.V, V.K.T == V.T.D {
     
     public let grid: TileGrid<C, V.T.D>
     public let store: VertexDataStore<V>
     
-    override public var lattice: Double {
+    public var lattice: Double {
         
         didSet {
             
@@ -24,25 +25,19 @@ open class VertexLattice<C: TileChunk<V.T.D>, V: DataStoreValue>: LatticeNode<V.
     
     public required init(_ lattice: Double = 1.0) {
         
+        self.lattice = lattice
+        
         self.grid = .init(lattice)
         self.store = .init(lattice)
         
-        super.init(.zero,
-                   .default,
-                   lattice)
+        super.init()
         
-        addChild(grid)
-    }
-    
-    @available(*, unavailable)
-    public required init(from _: any Decoder) throws {
-        
-        fatalError("init(from:) has not been implemented")
+        add(child: grid)
     }
     
     open func clean(_: C,
                     _: V.T.D.SI,
-                    _: DataStoreWedge<V.K, V>) -> CGPath {
+                    _: DataStoreWedge<V.K, V>) -> String {
         
         fatalError("clean(chunk:sieve:wedge:) has not been implemented")
     }

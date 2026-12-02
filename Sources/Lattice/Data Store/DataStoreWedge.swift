@@ -14,9 +14,7 @@ public struct DataStoreWedge<K: Coordinate, V: DataStoreValue>: Wedge {
 
 public extension DataStoreWedge {
     
-    func weave<T: Tile,
-               S: Sieve>(_ sieve: S) -> Weave<T, V> where K == T.V,
-                                                          S == T.SI {
+    func weave<S: Sieve, T: Tile>(_ sieve: S) -> Weave<T, V> where K == T.V, S == T.SI {
         
         let data = sieve.tiles.reduce(into: [T: Stitch<T, V>]()) { result, tile in
             

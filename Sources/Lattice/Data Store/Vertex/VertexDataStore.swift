@@ -6,24 +6,25 @@
 //
 
 import Deltille
+import Proscenium
 
-public class VertexDataStore<V: DataStoreValue>: LatticeNode<V.T>, DataStore where V.K == V.T.D.V, V.K == V.T.D.SI.V {
+public class VertexDataStore<V: DataStoreValue>: Node, DataStore where V.K == V.T.D.V, V.K == V.T.D.SI.V {
     
     public typealias C = DataStoreChunk<V.T, V>
     public typealias R = DataStoreRegion<C, V.T, V>
     public typealias T = V.T
     
-    override public var lattice: Double {
+    public var lattice: Double {
         
         didSet {
             
             for region in regions {
                 
-                region.lattice = lattice
+                region.boundingVolume.lattice = lattice
                 
                 for chunk in region.chunks {
                     
-                    chunk.lattice = lattice
+                    chunk.boundingVolume.lattice = lattice
                 }
             }
         }
@@ -31,15 +32,9 @@ public class VertexDataStore<V: DataStoreValue>: LatticeNode<V.T>, DataStore whe
     
     public init(_ lattice: Double = 1.0) {
         
-        super.init(.zero,
-                   .default,
-                   lattice)
-    }
-    
-    @available(*, unavailable)
-    public required init(from _: any Decoder) throws {
+        self.lattice = lattice
         
-        fatalError("init(from:) has not been implemented")
+        super.init()
     }
 }
 
@@ -62,7 +57,7 @@ public extension VertexDataStore {
             
             region.chunks.filter { chunk in
                 
-                for vertex in chunk.tile.vertices(.chunk) {
+                for vertex in chunk.boundingVolume.tile.vertices(.chunk) {
                     
                     let dual = V.T.D(vertex.vector(lattice * 2.0),
                                      lattice)
@@ -150,7 +145,7 @@ public extension VertexDataStore {
             
             if region.parent == nil {
                 
-                addChild(region)
+                add(child: region)
             }
             
             for (partition, vertices) in partitions {
@@ -164,7 +159,7 @@ public extension VertexDataStore {
                 
                 if chunk.parent == nil {
                     
-                    region.addChild(chunk)
+                    region.add(child: chunk)
                 }
                 
                 for vertex in vertices {

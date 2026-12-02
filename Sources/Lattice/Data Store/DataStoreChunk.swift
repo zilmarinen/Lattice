@@ -6,13 +6,17 @@
 //
 
 import Deltille
+import Proscenium
 
-public class DataStoreChunk<T: Tile, V: DataStoreValue>: LatticeNode<T> {
+public class DataStoreChunk<T: Tile, V: DataStoreValue>: Node, @MainActor Codable, HasBoundingVolume {
     
     internal enum CodingKeys: CodingKey {
         
+        case bounds
         case data
     }
+    
+    public internal(set) var boundingVolume: BoundingVolumeComponent<T>
     
     internal var data: [V.K: V]
     
@@ -21,9 +25,13 @@ public class DataStoreChunk<T: Tile, V: DataStoreValue>: LatticeNode<T> {
         
         self.data = [:]
         
-        super.init(tile,
-                   .chunk,
-                   lattice)
+        self.boundingVolume = .init(tile,
+                                    .chunk,
+                                    lattice)
+        
+        super.init()
+        
+        set(boundingVolume)
     }
     
     public required init(from decoder: any Decoder) throws {
@@ -33,17 +41,19 @@ public class DataStoreChunk<T: Tile, V: DataStoreValue>: LatticeNode<T> {
         self.data = try container.decode([V.K: V].self,
                                          forKey: .data)
         
-        try super.init(from: decoder)
+        self.boundingVolume = try container.decode(BoundingVolumeComponent.self,
+                                                   forKey: .bounds)
     }
     
-    override public func encode(to encoder: any Encoder) throws {
-        
-        try super.encode(to: encoder)
+    public func encode(to encoder: any Encoder) throws {
         
         var container = encoder.container(keyedBy: CodingKeys.self)
         
         try container.encode(data,
                              forKey: .data)
+        
+        try container.encode(boundingVolume,
+                             forKey: .bounds)
     }
 }
 
@@ -58,8 +68,8 @@ internal extension DataStoreChunk {
 internal extension DataStoreChunk {
     
     func merge(_ other: DataStoreChunk) {
-            
-        data.merge(other.data) { (current, _) in current }
+        
+        data.merge(other.data) { current, _ in current }
     }
     
     func remove(_ keys: Set<V.K>) {

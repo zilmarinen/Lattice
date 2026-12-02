@@ -6,37 +6,27 @@
 //
 
 import Deltille
+import Proscenium
 
-public class TileRegion<C: TileChunk<T>, T: Tile>: LatticeNode<T>, Soilable {
+public class TileRegion<C: TileChunk<T>, T: Tile>: Node, @MainActor Codable, HasBoundingVolume, IsSoilable {
     
-    public internal(set) var isDirty: Bool = false
+    public internal(set) var boundingVolume: BoundingVolumeComponent<T>
     
-    override public var lattice: Double {
-        
-        didSet {
-            
-            for chunk in chunks {
-                
-                chunk.lattice = lattice
-                chunk.becomeDirty()
-            }
-            
-            becomeDirty()
-        }
-    }
+    public internal(set) var soilable: SoilableComponent
     
     public required init(_ tile: T,
                          _ lattice: Double) {
         
-        super.init(tile,
-                   .region,
-                   lattice)
-    }
-    
-    @available(*, unavailable)
-    public required init(from _: any Decoder) throws {
+        self.boundingVolume = .init(tile,
+                                    .region,
+                                    lattice)
         
-        fatalError("init(from:) has not been implemented")
+        self.soilable = .init()
+        
+        super.init()
+        
+        set(boundingVolume)
+        set(soilable)
     }
 }
 
@@ -52,7 +42,7 @@ internal extension TileRegion {
     
     var dirtyChunks: [C] {
         
-        chunks.filter(\.isDirty)
+        chunks.filter(\.soilable.isDirty)
     }
     
     var isEmpty: Bool {
@@ -71,7 +61,7 @@ internal extension TileRegion {
         
         return chunks.first {
             
-            $0.tile == chunk
+            $0.boundingVolume.tile == chunk
         }
     }
 }
