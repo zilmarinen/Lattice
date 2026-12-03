@@ -10,18 +10,19 @@ import Proscenium
 
 public class DataStoreRegion<C: DataStoreChunk<T, V>, T: Tile, V: DataStoreValue>: Node, HasBoundingVolume {
     
-    public internal(set) var boundingVolume: BoundingVolumeComponent<T>
-    
     internal required init(_ tile: T,
                            _ lattice: Double = 1.0) {
         
-        self.boundingVolume = .init(tile,
-                                    .region,
-                                    lattice)
-        
         super.init()
         
-        set(boundingVolume)
+        set(BoundingVolumeComponent<T>(tile,
+                                       .region,
+                                       lattice))
+    }
+    
+    required public init(from decoder: any Decoder) throws {
+        
+        try super.init(from: decoder)
     }
 }
 
