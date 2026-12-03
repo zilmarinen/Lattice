@@ -26,7 +26,7 @@ public class DataStoreChunk<T: Tile, V: DataStoreValue>: Node, HasBoundingVolume
         set(store)
     }
     
-    required public init(from decoder: any Decoder) throws {
+    public required init(from decoder: any Decoder) throws {
         
         try super.init(from: decoder)
     }

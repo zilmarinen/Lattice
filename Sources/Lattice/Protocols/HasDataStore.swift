@@ -26,7 +26,7 @@ public extension HasDataStore {
         }
         set {
             
-            self.set(newValue)
+            set(newValue)
         }
     }
 }

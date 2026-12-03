@@ -15,7 +15,7 @@ public struct DataStoreComponent<V: DataStoreValue>: @MainActor Component {
 }
 
 public extension DataStoreComponent {
- 
+    
     mutating func merge(_ other: DataStoreComponent<V>) {
         
         data.merge(other.data) { current, _ in current }

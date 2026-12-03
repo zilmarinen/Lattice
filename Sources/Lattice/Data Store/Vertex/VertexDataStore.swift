@@ -42,7 +42,7 @@ public class VertexDataStore<V: DataStoreValue>: Node, DataStore where V.K == V.
         super.init()
     }
     
-    required public init(from decoder: any Decoder) throws {
+    public required init(from decoder: any Decoder) throws {
         
         let container = try decoder.container(keyedBy: CodingKeys.self)
         

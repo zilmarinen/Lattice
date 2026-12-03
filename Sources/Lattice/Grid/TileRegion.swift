@@ -21,7 +21,7 @@ public class TileRegion<C: TileChunk<T>, T: Tile>: Node, HasBoundingVolume, IsSo
         set(SoilableComponent())
     }
     
-    required public init(from decoder: any Decoder) throws {
+    public required init(from decoder: any Decoder) throws {
         
         try super.init(from: decoder)
     }

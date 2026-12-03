@@ -36,7 +36,7 @@ open class VertexLattice<C: TileChunk<V.T.D>, V: DataStoreValue>: Node, Lattice 
     }
     
     @available(*, unavailable)
-    required public init(from decoder: any Decoder) throws {
+    public required init(from _: any Decoder) throws {
         
         fatalError("init(from decoder:) has not been implemented")
     }

@@ -20,7 +20,7 @@ public class DataStoreRegion<C: DataStoreChunk<T, V>, T: Tile, V: DataStoreValue
                                        lattice))
     }
     
-    required public init(from decoder: any Decoder) throws {
+    public required init(from decoder: any Decoder) throws {
         
         try super.init(from: decoder)
     }

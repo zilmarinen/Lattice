@@ -42,7 +42,7 @@ public class TileDataStore<V: DataStoreValue>: Node, DataStore where V.K == V.T,
         super.init()
     }
     
-    required public init(from decoder: any Decoder) throws {
+    public required init(from decoder: any Decoder) throws {
         
         let container = try decoder.container(keyedBy: CodingKeys.self)
         

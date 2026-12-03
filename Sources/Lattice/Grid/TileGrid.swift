@@ -44,7 +44,7 @@ public class TileGrid<C: TileChunk<T>, T: Tile>: Node, Grid {
         super.init()
     }
     
-    required public init(from decoder: any Decoder) throws {
+    public required init(from decoder: any Decoder) throws {
         
         let container = try decoder.container(keyedBy: CodingKeys.self)
         

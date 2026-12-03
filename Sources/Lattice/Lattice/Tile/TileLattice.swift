@@ -10,7 +10,7 @@ import Proscenium
 
 @MainActor
 open class TileLattice<C: TileChunk<V.T>, V: DataStoreValue>: Node, Lattice where V.K == V.T, V.K == V.K.SI.T {
-
+    
     public let grid: TileGrid<C, V.T>
     public let store: TileDataStore<V>
     
@@ -36,7 +36,7 @@ open class TileLattice<C: TileChunk<V.T>, V: DataStoreValue>: Node, Lattice wher
     }
     
     @available(*, unavailable)
-    required public init(from decoder: any Decoder) throws {
+    public required init(from _: any Decoder) throws {
         
         fatalError("init(from decoder:) has not been implemented")
     }
