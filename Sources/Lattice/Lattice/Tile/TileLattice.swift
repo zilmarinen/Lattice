@@ -6,12 +6,11 @@
 //
 
 import Deltille
-import Foundation
 import Proscenium
 
 @MainActor
 open class TileLattice<C: TileChunk<V.T>, V: DataStoreValue>: Node, Lattice where V.K == V.T, V.K == V.K.SI.T {
-    
+
     public let grid: TileGrid<C, V.T>
     public let store: TileDataStore<V>
     
@@ -34,6 +33,12 @@ open class TileLattice<C: TileChunk<V.T>, V: DataStoreValue>: Node, Lattice wher
         super.init()
         
         add(child: grid)
+    }
+    
+    @available(*, unavailable)
+    required public init(from decoder: any Decoder) throws {
+        
+        fatalError("init(from decoder:) has not been implemented")
     }
     
     open func clean(_: C,

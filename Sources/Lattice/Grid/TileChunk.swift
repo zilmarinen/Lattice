@@ -10,22 +10,19 @@ import Proscenium
 
 open class TileChunk<T: Tile>: Node, HasBoundingVolume, IsSoilable {
     
-    public internal(set) var boundingVolume: BoundingVolumeComponent<T>
-    
-    public internal(set) var soilable: SoilableComponent
-    
     public required init(_ tile: T,
                          _ lattice: Double) {
         
-        self.boundingVolume = .init(tile,
-                                    .chunk,
-                                    lattice)
-        
-        self.soilable = .init()
-        
         super.init()
         
-        set(boundingVolume)
-        set(soilable)
+        set(BoundingVolumeComponent<T>(tile,
+                                       .chunk,
+                                       lattice))
+        set(SoilableComponent())
+    }
+    
+    required public init(from decoder: any Decoder) throws {
+        
+        try super.init(from: decoder)
     }
 }

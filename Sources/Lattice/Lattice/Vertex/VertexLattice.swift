@@ -35,6 +35,12 @@ open class VertexLattice<C: TileChunk<V.T.D>, V: DataStoreValue>: Node, Lattice 
         add(child: grid)
     }
     
+    @available(*, unavailable)
+    required public init(from decoder: any Decoder) throws {
+        
+        fatalError("init(from decoder:) has not been implemented")
+    }
+    
     open func clean(_: C,
                     _: V.T.D.SI,
                     _: DataStoreWedge<V.K, V>) -> String {

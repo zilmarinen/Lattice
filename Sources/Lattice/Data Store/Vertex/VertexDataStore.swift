@@ -10,6 +10,11 @@ import Proscenium
 
 public class VertexDataStore<V: DataStoreValue>: Node, DataStore where V.K == V.T.D.V, V.K == V.T.D.SI.V {
     
+    private enum CodingKeys: CodingKey {
+        
+        case lattice
+    }
+    
     public typealias C = DataStoreChunk<V.T, V>
     public typealias R = DataStoreRegion<C, V.T, V>
     public typealias T = V.T
@@ -35,6 +40,26 @@ public class VertexDataStore<V: DataStoreValue>: Node, DataStore where V.K == V.
         self.lattice = lattice
         
         super.init()
+    }
+    
+    required public init(from decoder: any Decoder) throws {
+        
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        
+        self.lattice = try container.decode(Double.self,
+                                            forKey: .lattice)
+        
+        try super.init(from: decoder)
+    }
+    
+    override public func encode(to encoder: any Encoder) throws {
+        
+        try super.encode(to: encoder)
+        
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        
+        try container.encode(lattice,
+                             forKey: .lattice)
     }
 }
 

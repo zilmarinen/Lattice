@@ -8,8 +8,12 @@
 import Deltille
 import Proscenium
 
-@MainActor
 public class TileGrid<C: TileChunk<T>, T: Tile>: Node, Grid {
+    
+    private enum CodingKeys: CodingKey {
+        
+        case lattice
+    }
     
     public typealias R = TileRegion<C, T>
     
@@ -39,6 +43,26 @@ public class TileGrid<C: TileChunk<T>, T: Tile>: Node, Grid {
         
         super.init()
     }
+    
+    required public init(from decoder: any Decoder) throws {
+        
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        
+        self.lattice = try container.decode(Double.self,
+                                            forKey: .lattice)
+        
+        try super.init(from: decoder)
+    }
+    
+    override public func encode(to encoder: any Encoder) throws {
+        
+        try super.encode(to: encoder)
+        
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        
+        try container.encode(lattice,
+                             forKey: .lattice)
+    }
 }
 
 public extension TileGrid {
@@ -53,7 +77,10 @@ public extension TileGrid {
     
     var dirtyRegions: [R] {
         
-        regions.filter(\.soilable.isDirty)
+        regions.filter{
+            
+            $0.soilable.isDirty
+        }
     }
 }
 
