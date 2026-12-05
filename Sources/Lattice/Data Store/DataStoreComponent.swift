@@ -11,7 +11,12 @@ public struct DataStoreComponent<V: DataStoreValue>: @MainActor Component {
     
     public static var componentID: String { "Data" }
     
-    internal var data: [V.K: V] = [:]
+    internal var data: [V.K: V]
+    
+    public init() {
+        
+        self.data = [:]
+    }
 }
 
 public extension DataStoreComponent {
