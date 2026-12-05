@@ -33,6 +33,7 @@ open class TileLattice<C: TileChunk<V.T>, V: DataStoreValue>: Node, Lattice wher
         super.init()
         
         add(child: grid)
+        add(child: store)
     }
     
     @available(*, unavailable)

@@ -33,6 +33,7 @@ open class VertexLattice<C: TileChunk<V.T.D>, V: DataStoreValue>: Node, Lattice 
         super.init()
         
         add(child: grid)
+        add(child: store)
     }
     
     @available(*, unavailable)

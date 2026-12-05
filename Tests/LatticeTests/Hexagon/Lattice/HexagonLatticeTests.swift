@@ -154,9 +154,17 @@ struct HexagonLatticeTests {
         
         let slice = lattice.slice(for: region)
         
-        let tiles = slice?.chunks.flatMap(\.data.keys) ?? []
+        let tiles = slice?.chunks.flatMap {
+            
+            $0.store.data.keys
+            
+        } ?? []
         
-        let values = slice?.chunks.flatMap(\.data.values) ?? []
+        let values = slice?.chunks.flatMap {
+            
+            $0.store.data.values
+            
+        } ?? []
         
         #expect(slice?.region.boundingVolume.tile == region)
         #expect(values.count == footprint.count)
