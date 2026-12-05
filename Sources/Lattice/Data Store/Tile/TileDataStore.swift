@@ -10,57 +10,9 @@ import Proscenium
 
 public class TileDataStore<V: DataStoreValue>: Node, DataStore where V.K == V.T, V.K == V.T.SI.T {
     
-    private enum CodingKeys: CodingKey {
-        
-        case lattice
-    }
-    
     public typealias C = DataStoreChunk<V.T, V>
     public typealias R = DataStoreRegion<C, V.T, V>
     public typealias T = V.T
-    
-    public var lattice: Double {
-        
-        didSet {
-            
-            for region in regions {
-                
-                region.boundingVolume.lattice = lattice
-                
-                for chunk in region.chunks {
-                    
-                    chunk.boundingVolume.lattice = lattice
-                }
-            }
-        }
-    }
-    
-    public init(_ lattice: Double = 1.0) {
-        
-        self.lattice = lattice
-        
-        super.init()
-    }
-    
-    public required init(from decoder: any Decoder) throws {
-        
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        
-        self.lattice = try container.decode(Double.self,
-                                            forKey: .lattice)
-        
-        try super.init(from: decoder)
-    }
-    
-    override public func encode(to encoder: any Encoder) throws {
-        
-        try super.encode(to: encoder)
-        
-        var container = encoder.container(keyedBy: CodingKeys.self)
-        
-        try container.encode(lattice,
-                             forKey: .lattice)
-    }
 }
 
 public extension TileDataStore {
@@ -144,7 +96,7 @@ public extension TileDataStore {
             
             let region = region(for: hexagon,
                                 .region) ?? R(hexagon,
-                                              lattice)
+                                              lattice.lattice)
             
             if region.parent == nil {
                 
@@ -158,7 +110,7 @@ public extension TileDataStore {
                 
                 let chunk = region.chunk(for: partition,
                                          .chunk) ?? C(partition,
-                                                      lattice)
+                                                      lattice.lattice)
                 
                 if chunk.parent == nil {
                     

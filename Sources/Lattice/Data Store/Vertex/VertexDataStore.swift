@@ -10,57 +10,9 @@ import Proscenium
 
 public class VertexDataStore<V: DataStoreValue>: Node, DataStore where V.K == V.T.D.V, V.K == V.T.D.SI.V {
     
-    private enum CodingKeys: CodingKey {
-        
-        case lattice
-    }
-    
     public typealias C = DataStoreChunk<V.T, V>
     public typealias R = DataStoreRegion<C, V.T, V>
     public typealias T = V.T
-    
-    public var lattice: Double {
-        
-        didSet {
-            
-            for region in regions {
-                
-                region.boundingVolume.lattice = lattice
-                
-                for chunk in region.chunks {
-                    
-                    chunk.boundingVolume.lattice = lattice
-                }
-            }
-        }
-    }
-    
-    public init(_ lattice: Double = 1.0) {
-        
-        self.lattice = lattice
-        
-        super.init()
-    }
-    
-    public required init(from decoder: any Decoder) throws {
-        
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        
-        self.lattice = try container.decode(Double.self,
-                                            forKey: .lattice)
-        
-        try super.init(from: decoder)
-    }
-    
-    override public func encode(to encoder: any Encoder) throws {
-        
-        try super.encode(to: encoder)
-        
-        var container = encoder.container(keyedBy: CodingKeys.self)
-        
-        try container.encode(lattice,
-                             forKey: .lattice)
-    }
 }
 
 public extension VertexDataStore {
@@ -84,8 +36,8 @@ public extension VertexDataStore {
                 
                 for vertex in chunk.boundingVolume.tile.vertices(.chunk) {
                     
-                    let dual = V.T.D(vertex.vector(lattice * 2.0),
-                                     lattice)
+                    let dual = V.T.D(vertex.vector(lattice.lattice * 2.0),
+                                     lattice.lattice)
                     
                     let region = dual.transpose(.tile,
                                                 .region)
@@ -112,8 +64,8 @@ public extension VertexDataStore {
         
         let transposed = Set(footprint.map {
             
-            T($0.vector(lattice),
-              lattice * 2.0)
+            T($0.vector(lattice.lattice),
+              lattice.lattice * 2.0)
         })
         
         let chunks = transposed.unique(.tile,
@@ -146,8 +98,8 @@ public extension VertexDataStore {
         
         let partitions = value.footprint.reduce(into: [T: Set<V.K>]()) { result, vertex in
             
-            let tile = T(vertex.vector(lattice),
-                         lattice * 2.0)
+            let tile = T(vertex.vector(lattice.lattice),
+                         lattice.lattice * 2.0)
             
             let chunk = tile.transpose(.tile,
                                        .chunk)
@@ -166,7 +118,7 @@ public extension VertexDataStore {
             
             let region = region(for: hexagon,
                                 .region) ?? R(hexagon,
-                                              lattice * 2.0)
+                                              lattice.lattice * 2.0)
             
             if region.parent == nil {
                 
@@ -180,7 +132,7 @@ public extension VertexDataStore {
                 
                 let chunk = region.chunk(for: partition,
                                          .chunk) ?? C(partition,
-                                                      lattice * 2.0)
+                                                      lattice.lattice * 2.0)
                 
                 if chunk.parent == nil {
                     
@@ -198,8 +150,8 @@ public extension VertexDataStore {
     
     func value(for key: V.K) -> V? {
         
-        let tile = T(key.vector(lattice),
-                     lattice * 2.0)
+        let tile = T(key.vector(lattice.lattice),
+                     lattice.lattice * 2.0)
         
         guard let chunk = chunk(for: tile,
                                 .tile) else { return nil }

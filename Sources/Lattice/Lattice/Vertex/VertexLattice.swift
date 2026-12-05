@@ -14,18 +14,7 @@ open class VertexLattice<C: TileChunk<V.T.D>, V: DataStoreValue>: Node, Lattice 
     public let grid: TileGrid<C, V.T.D>
     public let store: VertexDataStore<V>
     
-    public var lattice: Double {
-        
-        didSet {
-            
-            grid.lattice = lattice
-            store.lattice = lattice
-        }
-    }
-    
-    public required init(_ lattice: Double = 1.0) {
-        
-        self.lattice = lattice
+    override public required init(_ lattice: Double = 1.0) {
         
         self.grid = .init(lattice)
         self.store = .init(lattice)
@@ -40,13 +29,6 @@ open class VertexLattice<C: TileChunk<V.T.D>, V: DataStoreValue>: Node, Lattice 
     public required init(from _: any Decoder) throws {
         
         fatalError("init(from decoder:) has not been implemented")
-    }
-    
-    open func clean(_: C,
-                    _: V.T.D.SI,
-                    _: DataStoreWedge<V.K, V>) -> String {
-        
-        fatalError("clean(chunk:sieve:wedge:) has not been implemented")
     }
 }
 
@@ -66,8 +48,8 @@ public extension VertexLattice {
             
             $0.tiles.map { tile in
                 
-                V.K.T(tile.vertex.vector(store.lattice),
-                      grid.lattice)
+                V.K.T(tile.vertex.vector(store.lattice.lattice),
+                      grid.lattice.lattice)
             }
         })
         

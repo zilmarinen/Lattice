@@ -6,9 +6,10 @@
 //
 
 import Deltille
+import Proscenium
 
 @MainActor
-public protocol DataStore {
+public protocol DataStore: Node {
     
     associatedtype C: DataStoreChunk<T, V>
     associatedtype I: Tile
@@ -17,8 +18,6 @@ public protocol DataStore {
     associatedtype T: Tile
     associatedtype V: DataStoreValue
     associatedtype W: Wedge
-    
-    var lattice: Double { get }
     
     var regions: [R] { get }
     
@@ -72,7 +71,7 @@ public extension DataStore {
             let region = region(for: chunk.boundingVolume.tile,
                                 .chunk) ?? .init(chunk.boundingVolume.tile.transpose(.chunk,
                                                                                      .region),
-                                                 lattice)
+                                                 lattice.lattice)
             
             guard let candidate = region.chunk(for: chunk.boundingVolume.tile,
                                                .chunk) else {

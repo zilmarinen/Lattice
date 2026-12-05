@@ -13,11 +13,10 @@ public class TileRegion<C: TileChunk<T>, T: Tile>: Node, HasBoundingVolume, IsSo
     public required init(_ tile: T,
                          _ lattice: Double) {
         
-        super.init()
+        super.init(lattice)
         
         set(BoundingVolumeComponent<T>(tile,
-                                       .region,
-                                       lattice))
+                                       .region))
         set(SoilableComponent())
     }
     

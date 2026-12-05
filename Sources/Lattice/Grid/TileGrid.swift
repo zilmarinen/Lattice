@@ -10,59 +10,7 @@ import Proscenium
 
 public class TileGrid<C: TileChunk<T>, T: Tile>: Node, Grid {
     
-    private enum CodingKeys: CodingKey {
-        
-        case lattice
-    }
-    
     public typealias R = TileRegion<C, T>
-    
-    public var lattice: Double {
-        
-        didSet {
-            
-            for region in regions {
-                
-                region.boundingVolume.lattice = lattice
-                
-                for chunk in region.chunks {
-                    
-                    chunk.boundingVolume.lattice = lattice
-                    
-                    chunk.soilable.becomeDirty()
-                }
-                
-                region.soilable.becomeDirty()
-            }
-        }
-    }
-    
-    public required init(_ lattice: Double) {
-        
-        self.lattice = lattice
-        
-        super.init()
-    }
-    
-    public required init(from decoder: any Decoder) throws {
-        
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        
-        self.lattice = try container.decode(Double.self,
-                                            forKey: .lattice)
-        
-        try super.init(from: decoder)
-    }
-    
-    override public func encode(to encoder: any Encoder) throws {
-        
-        try super.encode(to: encoder)
-        
-        var container = encoder.container(keyedBy: CodingKeys.self)
-        
-        try container.encode(lattice,
-                             forKey: .lattice)
-    }
 }
 
 public extension TileGrid {
@@ -77,7 +25,7 @@ public extension TileGrid {
     
     var dirtyRegions: [R] {
         
-        regions.filter{
+        regions.filter {
             
             $0.soilable.isDirty
         }
@@ -143,13 +91,13 @@ public extension TileGrid {
                 }
                 
                 region = region ?? R(partition,
-                                     lattice)
+                                     lattice.lattice)
                 
                 guard let region else { continue }
                 
                 let chunk = region.chunk(for: triangle,
                                          .chunk) ?? C(triangle,
-                                                      lattice)
+                                                      lattice.lattice)
                 
                 if region.parent == nil {
                     

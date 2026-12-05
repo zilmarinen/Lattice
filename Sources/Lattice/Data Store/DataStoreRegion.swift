@@ -13,11 +13,10 @@ public class DataStoreRegion<C: DataStoreChunk<T, V>, T: Tile, V: DataStoreValue
     internal required init(_ tile: T,
                            _ lattice: Double = 1.0) {
         
-        super.init()
+        super.init(lattice)
         
         set(BoundingVolumeComponent<T>(tile,
-                                       .region,
-                                       lattice))
+                                       .region))
     }
     
     public required init(from decoder: any Decoder) throws {

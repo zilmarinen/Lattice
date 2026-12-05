@@ -13,11 +13,10 @@ open class TileChunk<T: Tile>: Node, HasBoundingVolume, IsSoilable {
     public required init(_ tile: T,
                          _ lattice: Double) {
         
-        super.init()
+        super.init(lattice)
         
         set(BoundingVolumeComponent<T>(tile,
-                                       .chunk,
-                                       lattice))
+                                       .chunk))
         set(SoilableComponent())
     }
     

@@ -14,11 +14,10 @@ public class DataStoreChunk<T: Tile, V: DataStoreValue>: Node, HasBoundingVolume
     internal required init(_ tile: T,
                            _ lattice: Double = 1.0) {
         
-        super.init()
+        super.init(lattice)
         
         let boundingVolume = BoundingVolumeComponent<T>(tile,
-                                                        .chunk,
-                                                        lattice)
+                                                        .chunk)
         
         let store = DataStoreComponent<V>()
         

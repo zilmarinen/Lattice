@@ -6,15 +6,14 @@
 //
 
 import Deltille
+import Proscenium
 
 @MainActor
-public protocol Grid {
+public protocol Grid: Node {
     
     associatedtype C: TileChunk<T>
     associatedtype R: TileRegion<C, T>
     associatedtype T: Tile
-    
-    var lattice: Double { get }
     
     var regions: [R] { get }
     
@@ -39,7 +38,7 @@ public extension Grid {
         
         let candidate = self.region(for: region.boundingVolume.tile,
                                     .region) ?? .init(region.boundingVolume.tile,
-                                                      lattice)
+                                                      lattice.lattice)
         
         for chunk in region.chunks {
             
