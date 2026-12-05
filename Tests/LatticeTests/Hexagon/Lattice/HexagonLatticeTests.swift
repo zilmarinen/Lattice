@@ -79,7 +79,7 @@ struct HexagonLatticeTests {
         let dirtyRegions = lattice.grid.dirtyRegions
         let dirtyChunks = Set(dirtyRegions.flatMap {
             
-            $0.dirtyChunks.map(\.tile)
+            $0.dirtyChunks.map(\.boundingVolume.tile)
         })
         
         #expect(regions.count == 0)
@@ -107,10 +107,10 @@ struct HexagonLatticeTests {
         let dirtyChunks = dirtyRegions.flatMap(\.dirtyChunks)
         
         #expect(dirtyRegions.count == 1)
-        #expect(region == dirtyRegions.first?.tile)
+        #expect(region == dirtyRegions.first?.boundingVolume.tile)
         
         #expect(dirtyChunks.count == 1)
-        #expect(chunk == dirtyChunks.first?.tile)
+        #expect(chunk == dirtyChunks.first?.boundingVolume.tile)
     }
     
     @Test
@@ -154,11 +154,19 @@ struct HexagonLatticeTests {
         
         let slice = lattice.slice(for: region)
         
-        let tiles = slice?.chunks.flatMap(\.data.keys) ?? []
+        let tiles = slice?.chunks.flatMap {
+            
+            $0.store.data.keys
+            
+        } ?? []
         
-        let values = slice?.chunks.flatMap(\.data.values) ?? []
+        let values = slice?.chunks.flatMap {
+            
+            $0.store.data.values
+            
+        } ?? []
         
-        #expect(slice?.region.tile == region)
+        #expect(slice?.region.boundingVolume.tile == region)
         #expect(values.count == footprint.count)
         #expect(tiles.contains(tile))
     }

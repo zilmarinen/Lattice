@@ -5,46 +5,30 @@
 //  Created by Zack Brown on 28/08/2026.
 //
 
-import CoreGraphics
 import Deltille
+import Proscenium
 
-open class VertexLattice<C: TileChunk<V.T.D>, V: DataStoreValue>: LatticeNode<V.T.D>, Lattice where V.K == V.T.D.V, V.K == V.T.D.SI.V, V.K.T == V.T.D {
+@MainActor
+open class VertexLattice<C: TileChunk<V.T.D>, V: DataStoreValue>: Node, Lattice where V.K == V.T.D.V, V.K == V.T.D.SI.V, V.K.T == V.T.D {
     
     public let grid: TileGrid<C, V.T.D>
     public let store: VertexDataStore<V>
     
-    override public var lattice: Double {
-        
-        didSet {
-            
-            grid.lattice = lattice
-            store.lattice = lattice
-        }
-    }
-    
-    public required init(_ lattice: Double = 1.0) {
+    override public required init(_ lattice: Double = 1.0) {
         
         self.grid = .init(lattice)
         self.store = .init(lattice)
         
-        super.init(.zero,
-                   .default,
-                   lattice)
+        super.init()
         
-        addChild(grid)
+        add(child: grid)
+        add(child: store)
     }
     
     @available(*, unavailable)
     public required init(from _: any Decoder) throws {
         
-        fatalError("init(from:) has not been implemented")
-    }
-    
-    open func clean(_: C,
-                    _: V.T.D.SI,
-                    _: DataStoreWedge<V.K, V>) -> CGPath {
-        
-        fatalError("clean(chunk:sieve:wedge:) has not been implemented")
+        fatalError("init(from decoder:) has not been implemented")
     }
 }
 
@@ -64,8 +48,8 @@ public extension VertexLattice {
             
             $0.tiles.map { tile in
                 
-                V.K.T(tile.vertex.vector(store.lattice),
-                      grid.lattice)
+                V.K.T(tile.vertex.vector(store.lattice.lattice),
+                      grid.lattice.lattice)
             }
         })
         

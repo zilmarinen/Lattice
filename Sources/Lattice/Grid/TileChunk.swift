@@ -6,22 +6,22 @@
 //
 
 import Deltille
+import Proscenium
 
-open class TileChunk<T: Tile>: LatticeNode<T>, Soilable {
-    
-    public internal(set) var isDirty: Bool = false
+open class TileChunk<T: Tile>: Node, HasBoundingVolume, IsSoilable {
     
     public required init(_ tile: T,
                          _ lattice: Double) {
         
-        super.init(tile,
-                   .chunk,
-                   lattice)
+        super.init(lattice)
+        
+        set(BoundingVolumeComponent<T>(tile,
+                                       .chunk))
+        set(SoilableComponent())
     }
     
-    @available(*, unavailable)
-    public required init(from _: any Decoder) throws {
+    public required init(from decoder: any Decoder) throws {
         
-        fatalError("init(from:) has not been implemented")
+        try super.init(from: decoder)
     }
 }

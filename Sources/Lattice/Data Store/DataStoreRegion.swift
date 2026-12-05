@@ -6,15 +6,17 @@
 //
 
 import Deltille
+import Proscenium
 
-public class DataStoreRegion<C: DataStoreChunk<T, V>, T: Tile, V: DataStoreValue>: LatticeNode<T> {
+public class DataStoreRegion<C: DataStoreChunk<T, V>, T: Tile, V: DataStoreValue>: Node, HasBoundingVolume {
     
     internal required init(_ tile: T,
                            _ lattice: Double = 1.0) {
         
-        super.init(tile,
-                   .region,
-                   lattice)
+        super.init(lattice)
+        
+        set(BoundingVolumeComponent<T>(tile,
+                                       .region))
     }
     
     public required init(from decoder: any Decoder) throws {
@@ -49,7 +51,7 @@ internal extension DataStoreRegion {
         
         return chunks.first {
             
-            $0.tile == chunk
+            $0.boundingVolume.tile == chunk
         }
     }
 }

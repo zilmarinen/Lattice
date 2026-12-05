@@ -5,9 +5,9 @@
 //  Created by Zack Brown on 29/08/2026.
 //
 
-import CoreGraphics
 import Deltille
 
+@MainActor
 public protocol Lattice where G.T.SI == S.SI, G.T == S.I, V == S.V {
     
     associatedtype G: Grid
@@ -17,11 +17,6 @@ public protocol Lattice where G.T.SI == S.SI, G.T == S.I, V == S.V {
     
     var grid: G { get }
     var store: S { get }
-    
-    func clean()
-    func clean(_ chunk: G.C,
-               _ sieve: S.SI,
-               _ wedge: S.W) -> CGPath
     
     func merge(_ slice: SL)
     
@@ -38,50 +33,6 @@ public protocol Lattice where G.T.SI == S.SI, G.T == S.I, V == S.V {
 }
 
 public extension Lattice {
-    
-    func clean() {
-        
-        var emptyRegions: [G.R] = []
-        
-        for region in grid.dirtyRegions {
-            
-            var emptyChunks: [G.C] = []
-            
-            for chunk in region.dirtyChunks {
-                
-                let sieve = chunk.tile.sieve(.chunk)
-                let wedge = store.wedge(for: sieve)
-                let path = clean(chunk,
-                                 sieve,
-                                 wedge)
-                
-                guard !path.isEmpty else {
-                    
-                    emptyChunks.append(chunk)
-                    
-                    continue
-                }
-                
-                chunk.isDirty = false
-            }
-            
-            for emptyChunk in emptyChunks {
-                
-                emptyChunk.removeFromParent()
-            }
-            
-            region.isDirty = false
-            
-            guard region.isEmpty else { continue }
-            
-            emptyRegions.append(region)
-        }
-        
-        for emptyRegion in emptyRegions {
-            
-            emptyRegion.removeFromParent()
-        }
-    }
     
     func remove(_ keys: Set<V.K>) {
         

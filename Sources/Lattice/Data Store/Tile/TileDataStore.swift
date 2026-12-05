@@ -6,41 +6,13 @@
 //
 
 import Deltille
+import Proscenium
 
-public class TileDataStore<V: DataStoreValue>: LatticeNode<V.T>, DataStore where V.K == V.T, V.K == V.T.SI.T {
+public class TileDataStore<V: DataStoreValue>: Node, DataStore where V.K == V.T, V.K == V.T.SI.T {
     
     public typealias C = DataStoreChunk<V.T, V>
     public typealias R = DataStoreRegion<C, V.T, V>
     public typealias T = V.T
-    
-    override public var lattice: Double {
-        
-        didSet {
-            
-            for region in regions {
-                
-                region.lattice = lattice
-                
-                for chunk in region.chunks {
-                    
-                    chunk.lattice = lattice
-                }
-            }
-        }
-    }
-    
-    public init(_ lattice: Double = 1.0) {
-        
-        super.init(.zero,
-                   .default,
-                   lattice)
-    }
-    
-    @available(*, unavailable)
-    public required init(from _: any Decoder) throws {
-        
-        fatalError("init(from:) has not been implemented")
-    }
 }
 
 public extension TileDataStore {
@@ -62,8 +34,8 @@ public extension TileDataStore {
             
             region.chunks.filter { chunk in
                 
-                chunk.tile.transpose(.chunk,
-                                     .region) == tile
+                chunk.boundingVolume.tile.transpose(.chunk,
+                                                    .region) == tile
             }
         }
     }
@@ -124,11 +96,11 @@ public extension TileDataStore {
             
             let region = region(for: hexagon,
                                 .region) ?? R(hexagon,
-                                              lattice)
+                                              lattice.lattice)
             
             if region.parent == nil {
                 
-                addChild(region)
+                add(child: region)
             }
             
             for (partition, vertices) in partitions {
@@ -138,11 +110,11 @@ public extension TileDataStore {
                 
                 let chunk = region.chunk(for: partition,
                                          .chunk) ?? C(partition,
-                                                      lattice)
+                                                      lattice.lattice)
                 
                 if chunk.parent == nil {
                     
-                    region.addChild(chunk)
+                    region.add(child: chunk)
                 }
                 
                 for vertex in vertices {

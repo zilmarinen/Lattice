@@ -6,14 +6,14 @@
 //
 
 import Deltille
+import Proscenium
 
-public protocol Grid {
+@MainActor
+public protocol Grid: Node {
     
     associatedtype C: TileChunk<T>
     associatedtype R: TileRegion<C, T>
     associatedtype T: Tile
-    
-    var lattice: Double { get }
     
     var regions: [R] { get }
     
@@ -31,20 +31,21 @@ public protocol Grid {
                    _ insertion: Bool)
 }
 
+@MainActor
 public extension Grid {
     
     func merge(_ region: TileRegion<C, T>) {
         
-        let candidate = self.region(for: region.tile,
-                                    .region) ?? .init(region.tile,
-                                                      lattice)
+        let candidate = self.region(for: region.boundingVolume.tile,
+                                    .region) ?? .init(region.boundingVolume.tile,
+                                                      lattice.lattice)
         
         for chunk in region.chunks {
             
-            guard candidate.chunk(for: chunk.tile,
+            guard candidate.chunk(for: chunk.boundingVolume.tile,
                                   .chunk) == nil else { continue }
             
-            candidate.addChild(chunk)
+            candidate.add(child: chunk)
         }
     }
 }

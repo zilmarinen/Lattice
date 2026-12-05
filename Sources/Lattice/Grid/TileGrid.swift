@@ -6,34 +6,11 @@
 //
 
 import Deltille
+import Proscenium
 
-public class TileGrid<C: TileChunk<T>, T: Tile>: LatticeNode<T>, Grid {
+public class TileGrid<C: TileChunk<T>, T: Tile>: Node, Grid {
     
     public typealias R = TileRegion<C, T>
-    
-    override public var lattice: Double {
-        
-        didSet {
-            
-            for region in regions {
-                
-                region.lattice = lattice
-            }
-        }
-    }
-    
-    public required init(_ lattice: Double) {
-        
-        super.init(.zero,
-                   .default,
-                   lattice)
-    }
-    
-    @available(*, unavailable)
-    public required init(from _: any Decoder) throws {
-        
-        fatalError("init(from:) has not been implemented")
-    }
 }
 
 public extension TileGrid {
@@ -48,7 +25,10 @@ public extension TileGrid {
     
     var dirtyRegions: [R] {
         
-        regions.filter(\.isDirty)
+        regions.filter {
+            
+            $0.soilable.isDirty
+        }
     }
 }
 
@@ -62,7 +42,7 @@ public extension TileGrid {
         
         return regions.first {
             
-            $0.tile == region
+            $0.boundingVolume.tile == region
         }
     }
     
@@ -103,35 +83,35 @@ public extension TileGrid {
                     guard let chunk = region?.chunk(for: triangle,
                                                     .chunk) else { continue }
                     
-                    chunk.becomeDirty()
+                    chunk.soilable.becomeDirty()
                     
-                    region?.becomeDirty()
+                    region?.soilable.becomeDirty()
                     
                     continue
                 }
                 
                 region = region ?? R(partition,
-                                     lattice)
+                                     lattice.lattice)
                 
                 guard let region else { continue }
                 
                 let chunk = region.chunk(for: triangle,
                                          .chunk) ?? C(triangle,
-                                                      lattice)
+                                                      lattice.lattice)
                 
                 if region.parent == nil {
                     
-                    addChild(region)
+                    add(child: region)
                 }
                 
                 if chunk.parent == nil {
                     
-                    region.addChild(chunk)
+                    region.add(child: chunk)
                 }
                 
-                chunk.becomeDirty()
+                chunk.soilable.becomeDirty()
                 
-                region.becomeDirty()
+                region.soilable.becomeDirty()
             }
         }
     }
