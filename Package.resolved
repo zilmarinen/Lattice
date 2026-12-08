@@ -1,15 +1,6 @@
 {
-  "originHash" : "1043de6721b822448cb52bbbc9b2e5459788ed88a68e7978b70804585220fac3",
+  "originHash" : "c8260208b1560d02099b9722237e4fef1e957f5f6f92d51631e25962a558a19d",
   "pins" : [
-    {
-      "identity" : "deltille",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/zilmarinen/Deltille.git",
-      "state" : {
-        "branch" : "main",
-        "revision" : "9376fd9462f2413a43c5dd7647891723d00c2bfa"
-      }
-    },
     {
       "identity" : "euclid",
       "kind" : "remoteSourceControl",

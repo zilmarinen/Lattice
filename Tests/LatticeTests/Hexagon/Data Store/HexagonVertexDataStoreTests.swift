@@ -90,6 +90,7 @@ struct HexagonVertexDataStoreTests {
         let vertex = Hexagon.Vertex(15, -6, -10)
         let chunk = tile.transpose(.tile,
                                    .chunk)
+        let sieve = chunk.sieve(.chunk)
         
         let footprint = Set(vertex.vertices + [vertex])
         
@@ -97,7 +98,7 @@ struct HexagonVertexDataStoreTests {
                             value: vertex.id,
                             footprint: footprint))
         
-        let wedge = dataStore.wedge(for: chunk.sieve(.chunk))
+        let wedge = dataStore.wedge(for: sieve)
         
         let vertices = Set(wedge.data.map(\.value.vertex))
         
@@ -117,6 +118,7 @@ struct HexagonVertexDataStoreTests {
         let vertex = Hexagon.Vertex(15, -6, -10)
         let chunk = tile.transpose(.tile,
                                    .chunk)
+        let sieve = chunk.sieve(.chunk)
         
         let footprint = Set(vertex.vertices + [vertex])
         
@@ -124,8 +126,8 @@ struct HexagonVertexDataStoreTests {
                             value: vertex.id,
                             footprint: footprint))
         
-        let wedge = dataStore.wedge(for: chunk.sieve(.chunk))
-        let weave = wedge.weave(chunk.sieve(.chunk))
+        let wedge = dataStore.wedge(for: sieve)
+        let weave = wedge.weave(sieve)
         
         #expect(wedge.data.count == footprint.count)
         #expect(weave.data.keys.contains(tile))

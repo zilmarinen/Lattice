@@ -82,7 +82,7 @@ struct TriangleVertexDataStoreTests {
     // MARK: Wedge
     
     @Test
-    func testWedge() {
+    func testPointyWedge() {
         
         let dataStore = DataStore()
         
@@ -90,6 +90,7 @@ struct TriangleVertexDataStoreTests {
         let vertex = Triangle.Vertex(8, -15, 8)
         let chunk = tile.transpose(.tile,
                                    .chunk)
+        let sieve = chunk.sieve(.chunk)
         
         let footprint = Set(vertex.vertices + [vertex])
         
@@ -97,7 +98,33 @@ struct TriangleVertexDataStoreTests {
                             value: vertex.id,
                             footprint: footprint))
         
-        let wedge = dataStore.wedge(for: chunk.sieve(.chunk))
+        let wedge = dataStore.wedge(for: sieve)
+        
+        let vertices = Set(wedge.data.map(\.value.vertex))
+        
+        #expect(wedge.data.count == footprint.count)
+        #expect(vertices.contains(vertex))
+        #expect(wedge.value(for: vertex)?.value == vertex.id)
+    }
+    
+    @Test
+    func testWedge() {
+        
+        let dataStore = DataStore()
+        
+        let tile = Triangle(0, -2, 2)
+        let vertex = Triangle.Vertex(1, -2, 2)
+        let chunk = tile.transpose(.tile,
+                                   .chunk)
+        let sieve = chunk.sieve(.chunk)
+        
+        let footprint = Set(vertex.vertices + [vertex])
+        
+        dataStore.set(.init(vertex: vertex,
+                            value: vertex.id,
+                            footprint: footprint))
+        
+        let wedge = dataStore.wedge(for: sieve)
         
         let vertices = Set(wedge.data.map(\.value.vertex))
         
@@ -109,7 +136,7 @@ struct TriangleVertexDataStoreTests {
     // MARK: Weave
     
     @Test
-    func testWeave() {
+    func testPointyWeave() {
         
         let dataStore = DataStore()
         
@@ -117,6 +144,7 @@ struct TriangleVertexDataStoreTests {
         let vertex = Triangle.Vertex(8, -15, 8)
         let chunk = tile.transpose(.tile,
                                    .chunk)
+        let sieve = chunk.sieve(.chunk)
         
         let footprint = Set(vertex.vertices + [vertex])
         
@@ -124,8 +152,33 @@ struct TriangleVertexDataStoreTests {
                             value: vertex.id,
                             footprint: footprint))
         
-        let wedge = dataStore.wedge(for: chunk.sieve(.chunk))
-        let weave = wedge.weave(chunk.sieve(.chunk))
+        let wedge = dataStore.wedge(for: sieve)
+        let weave = wedge.weave(sieve)
+        
+        #expect(wedge.data.count == footprint.count)
+        #expect(weave.data.keys.contains(tile))
+        #expect(weave.value(for: tile)?.values[vertex]?.value == vertex.id)
+    }
+    
+    @Test
+    func testWeave() {
+        
+        let dataStore = DataStore()
+        
+        let tile = Triangle(0, -2, 2)
+        let vertex = Triangle.Vertex(1, -2, 2)
+        let chunk = tile.transpose(.tile,
+                                   .chunk)
+        let sieve = chunk.sieve(.chunk)
+        
+        let footprint = Set(vertex.vertices + [vertex])
+        
+        dataStore.set(.init(vertex: vertex,
+                            value: vertex.id,
+                            footprint: footprint))
+        
+        let wedge = dataStore.wedge(for: sieve)
+        let weave = wedge.weave(sieve)
         
         #expect(wedge.data.count == footprint.count)
         #expect(weave.data.keys.contains(tile))
