@@ -20,7 +20,7 @@ public protocol LatticeSystem: System {
 
 public extension LatticeSystem {
     
-    func update(scene: Scene) {
+    func update(scene _: Scene) {
         
         clean(lattice)
     }
@@ -31,7 +31,7 @@ private extension LatticeSystem {
     func clean(_ lattice: L) {
         
         var emptyRegions: [L.G.R] = []
-                
+        
         for region in lattice.grid.dirtyRegions {
             
             var emptyChunks: [L.G.C] = []
