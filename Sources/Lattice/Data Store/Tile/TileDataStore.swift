@@ -5,10 +5,10 @@
 //  Created by Zack Brown on 22/08/2026.
 //
 
+import Apiary
 import Deltille
-import Proscenium
 
-public class TileDataStore<V: DataStoreValue>: Node, DataStore where V.K == V.T, V.K == V.T.SI.T {
+public class TileDataStore<V: DataStoreValue>: Entity, DataStore where V.K == V.T, V.K == V.T.SI.T {
     
     public typealias C = DataStoreChunk<V.T, V>
     public typealias R = DataStoreRegion<C, V.T, V>
@@ -96,7 +96,7 @@ public extension TileDataStore {
             
             let region = region(for: hexagon,
                                 .region) ?? R(hexagon,
-                                              lattice.lattice)
+                                              grid.lattice)
             
             if region.parent == nil {
                 
@@ -110,7 +110,7 @@ public extension TileDataStore {
                 
                 let chunk = region.chunk(for: partition,
                                          .chunk) ?? C(partition,
-                                                      lattice.lattice)
+                                                      grid.lattice)
                 
                 if chunk.parent == nil {
                     

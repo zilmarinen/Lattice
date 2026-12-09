@@ -5,9 +5,9 @@
 //  Created by Zack Brown on 03/12/2026.
 //
 
-import Proscenium
+import Apiary
 
-public protocol HasDataStore: Node {
+public protocol HasDataStore: Entity {
     
     associatedtype V: DataStoreValue
     

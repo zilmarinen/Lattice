@@ -5,11 +5,11 @@
 //  Created by Zack Brown on 28/08/2026.
 //
 
+import Apiary
 import Deltille
-import Proscenium
 
 @MainActor
-open class TileLattice<C: TileChunk<V.T>, V: DataStoreValue>: Node, Lattice where V.K == V.T, V.K == V.K.SI.T {
+open class TileLattice<C: TileChunk<V.T>, V: DataStoreValue>: Entity, Lattice where V.K == V.T, V.K == V.K.SI.T {
     
     public let grid: TileGrid<C, V.T>
     public let store: TileDataStore<V>

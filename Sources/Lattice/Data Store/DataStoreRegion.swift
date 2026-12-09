@@ -5,10 +5,10 @@
 //  Created by Zack Brown on 22/08/2026.
 //
 
+import Apiary
 import Deltille
-import Proscenium
 
-public class DataStoreRegion<C: DataStoreChunk<T, V>, T: Tile, V: DataStoreValue>: Node, HasBoundingVolume {
+public class DataStoreRegion<C: DataStoreChunk<T, V>, T: Tile, V: DataStoreValue>: Entity, HasBoundingVolume {
     
     internal required init(_ tile: T,
                            _ lattice: Double = 1.0) {

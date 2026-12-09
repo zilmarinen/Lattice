@@ -5,7 +5,7 @@
 //  Created by Zack Brown on 07/12/2026.
 //
 
-import Proscenium
+import Apiary
 
 public protocol LatticeSystem: System {
     

@@ -5,10 +5,10 @@
 //  Created by Zack Brown on 28/08/2026.
 //
 
+import Apiary
 import Deltille
-import Proscenium
 
-public class VertexDataStore<V: DataStoreValue>: Node, DataStore where V.K == V.T.D.V, V.K == V.T.D.SI.V {
+public class VertexDataStore<V: DataStoreValue>: Entity, DataStore where V.K == V.T.D.V, V.K == V.T.D.SI.V {
     
     public typealias C = DataStoreChunk<V.T, V>
     public typealias R = DataStoreRegion<C, V.T, V>
@@ -36,8 +36,8 @@ public extension VertexDataStore {
                 
                 for vertex in chunk.boundingVolume.tile.vertices(.chunk) {
                     
-                    let dual = V.T.D(vertex.vector(lattice.lattice * 2.0),
-                                     lattice.lattice)
+                    let dual = V.T.D(vertex.vector(grid.lattice * 2.0),
+                                     grid.lattice)
                     
                     let region = dual.transpose(.tile,
                                                 .region)
@@ -64,8 +64,8 @@ public extension VertexDataStore {
         
         let transposed = Set(footprint.map {
             
-            T($0.vector(lattice.lattice),
-              lattice.lattice * 2.0)
+            T($0.vector(grid.lattice),
+              grid.lattice * 2.0)
         })
         
         let chunks = transposed.unique(.tile,
@@ -98,8 +98,8 @@ public extension VertexDataStore {
         
         let partitions = value.footprint.reduce(into: [T: Set<V.K>]()) { result, vertex in
             
-            let tile = T(vertex.vector(lattice.lattice),
-                         lattice.lattice * 2.0)
+            let tile = T(vertex.vector(grid.lattice),
+                         grid.lattice * 2.0)
             
             let chunk = tile.transpose(.tile,
                                        .chunk)
@@ -118,7 +118,7 @@ public extension VertexDataStore {
             
             let region = region(for: hexagon,
                                 .region) ?? R(hexagon,
-                                              lattice.lattice * 2.0)
+                                              grid.lattice * 2.0)
             
             if region.parent == nil {
                 
@@ -132,7 +132,7 @@ public extension VertexDataStore {
                 
                 let chunk = region.chunk(for: partition,
                                          .chunk) ?? C(partition,
-                                                      lattice.lattice * 2.0)
+                                                      grid.lattice * 2.0)
                 
                 if chunk.parent == nil {
                     
@@ -150,8 +150,8 @@ public extension VertexDataStore {
     
     func value(for key: V.K) -> V? {
         
-        let tile = T(key.vector(lattice.lattice),
-                     lattice.lattice * 2.0)
+        let tile = T(key.vector(grid.lattice),
+                     grid.lattice * 2.0)
         
         guard let chunk = chunk(for: tile,
                                 .tile) else { return nil }

@@ -5,11 +5,11 @@
 //  Created by Zack Brown on 07/09/2026.
 //
 
+import Apiary
 import Deltille
-import Proscenium
 
 @MainActor
-public protocol Grid: Node {
+public protocol Grid: Entity {
     
     associatedtype C: TileChunk<T>
     associatedtype R: TileRegion<C, T>
@@ -38,7 +38,7 @@ public extension Grid {
         
         let candidate = self.region(for: region.boundingVolume.tile,
                                     .region) ?? .init(region.boundingVolume.tile,
-                                                      lattice.lattice)
+                                                      grid.lattice)
         
         for chunk in region.chunks {
             

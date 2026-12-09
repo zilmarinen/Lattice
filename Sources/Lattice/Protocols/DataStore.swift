@@ -5,11 +5,11 @@
 //  Created by Zack Brown on 29/08/2026.
 //
 
+import Apiary
 import Deltille
-import Proscenium
 
 @MainActor
-public protocol DataStore: Node {
+public protocol DataStore: Entity {
     
     associatedtype C: DataStoreChunk<T, V>
     associatedtype I: Tile
@@ -71,7 +71,7 @@ public extension DataStore {
             let region = region(for: chunk.boundingVolume.tile,
                                 .chunk) ?? .init(chunk.boundingVolume.tile.transpose(.chunk,
                                                                                      .region),
-                                                 lattice.lattice)
+                                                 grid.lattice)
             
             guard let candidate = region.chunk(for: chunk.boundingVolume.tile,
                                                .chunk) else {

@@ -5,10 +5,10 @@
 //  Created by Zack Brown on 31/08/2026.
 //
 
+import Apiary
 import Deltille
-import Proscenium
 
-public class TileRegion<C: TileChunk<T>, T: Tile>: Node, HasBoundingVolume, IsSoilable {
+public class TileRegion<C: TileChunk<T>, T: Tile>: Entity, HasBoundingVolume {
     
     public required init(_ tile: T,
                          _ lattice: Double) {
