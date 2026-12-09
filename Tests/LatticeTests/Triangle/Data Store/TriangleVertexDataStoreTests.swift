@@ -82,7 +82,7 @@ struct TriangleVertexDataStoreTests {
     // MARK: Wedge
     
     @Test
-    func testPointyWedge() {
+    func pointyWedge() {
         
         let dataStore = DataStore()
         
@@ -136,7 +136,7 @@ struct TriangleVertexDataStoreTests {
     // MARK: Weave
     
     @Test
-    func testPointyWeave() {
+    func pointyWeave() {
         
         let dataStore = DataStore()
         

@@ -5,10 +5,10 @@
 //  Created by Zack Brown on 31/08/2026.
 //
 
+import Apiary
 import Deltille
-import Proscenium
 
-open class TileChunk<T: Tile>: Node, HasBoundingVolume, IsSoilable {
+open class TileChunk<T: Tile>: Entity, HasBoundingVolume, Soilable {
     
     public required init(_ tile: T,
                          _ lattice: Double) {

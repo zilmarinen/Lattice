@@ -5,11 +5,11 @@
 //  Created by Zack Brown on 28/08/2026.
 //
 
+import Apiary
 import Deltille
-import Proscenium
 
 @MainActor
-open class VertexLattice<C: TileChunk<V.T.D>, V: DataStoreValue>: Node, Lattice where V.K == V.T.D.V, V.K == V.T.D.SI.V, V.K.T == V.T.D {
+open class VertexLattice<C: TileChunk<V.T.D>, V: DataStoreValue>: Entity, Lattice where V.K == V.T.D.V, V.K == V.T.D.SI.V, V.K.T == V.T.D {
     
     public let grid: TileGrid<C, V.T.D>
     public let store: VertexDataStore<V>
@@ -48,8 +48,8 @@ public extension VertexLattice {
             
             $0.tiles.map { tile in
                 
-                V.K.T(tile.vertex.vector(store.lattice.lattice),
-                      grid.lattice.lattice)
+                V.K.T(tile.vertex.vector(store.grid.lattice),
+                      grid.grid.lattice)
             }
         })
         

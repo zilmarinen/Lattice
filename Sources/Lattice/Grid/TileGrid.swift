@@ -5,10 +5,10 @@
 //  Created by Zack Brown on 31/08/2026.
 //
 
+import Apiary
 import Deltille
-import Proscenium
 
-public class TileGrid<C: TileChunk<T>, T: Tile>: Node, Grid {
+public class TileGrid<C: TileChunk<T>, T: Tile>: Entity, Grid {
     
     public typealias R = TileRegion<C, T>
 }
@@ -91,13 +91,13 @@ public extension TileGrid {
                 }
                 
                 region = region ?? R(partition,
-                                     lattice.lattice)
+                                     grid.lattice)
                 
                 guard let region else { continue }
                 
                 let chunk = region.chunk(for: triangle,
                                          .chunk) ?? C(triangle,
-                                                      lattice.lattice)
+                                                      grid.lattice)
                 
                 if region.parent == nil {
                     

@@ -5,11 +5,11 @@
 //  Created by Zack Brown on 22/08/2026.
 //
 
+import Apiary
 import Deltille
-import Proscenium
 
 @MainActor
-public class DataStoreChunk<T: Tile, V: DataStoreValue>: Node, HasBoundingVolume, HasDataStore {
+public class DataStoreChunk<T: Tile, V: DataStoreValue>: Entity, HasBoundingVolume, HasDataStore {
     
     internal required init(_ tile: T,
                            _ lattice: Double = 1.0) {
