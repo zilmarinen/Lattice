@@ -8,7 +8,7 @@
 import Apiary
 import Deltille
 
-public class TileRegion<C: TileChunk<T>, T: Tile>: Entity, HasBoundingVolume {
+public class TileRegion<C: TileChunk<T>, T: Tile>: Entity, HasBoundingVolume, Soilable {
     
     public required init(_ tile: T,
                          _ lattice: Double) {
