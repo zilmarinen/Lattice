@@ -50,7 +50,7 @@ private extension LatticeSystem {
                     continue
                 }
                 
-                chunk.soilable.clean()
+                chunk.clean()
             }
             
             for emptyChunk in emptyChunks {
@@ -58,7 +58,7 @@ private extension LatticeSystem {
                 emptyChunk.removeFromParent()
             }
             
-            region.soilable.clean()
+            region.clean()
             
             guard region.isEmpty else { continue }
             

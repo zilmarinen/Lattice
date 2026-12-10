@@ -83,9 +83,9 @@ public extension TileGrid {
                     guard let chunk = region?.chunk(for: triangle,
                                                     .chunk) else { continue }
                     
-                    chunk.soilable.becomeDirty()
+                    chunk.becomeDirty()
                     
-                    region?.soilable.becomeDirty()
+                    region?.becomeDirty()
                     
                     continue
                 }
@@ -109,9 +109,9 @@ public extension TileGrid {
                     region.add(child: chunk)
                 }
                 
-                chunk.soilable.becomeDirty()
+                chunk.becomeDirty()
                 
-                region.soilable.becomeDirty()
+                region.becomeDirty()
             }
         }
     }

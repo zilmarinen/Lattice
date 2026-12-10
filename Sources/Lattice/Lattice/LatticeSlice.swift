@@ -33,9 +33,9 @@ public extension LatticeSlice {
         
         for chunk in region.chunks {
             
-            chunk.soilable.becomeDirty()
+            chunk.becomeDirty()
         }
         
-        region.soilable.becomeDirty()
+        region.becomeDirty()
     }
 }
