@@ -40,10 +40,17 @@ public extension Grid {
                                     .region) ?? .init(region.boundingVolume.tile,
                                                       grid.lattice)
         
+        if candidate.parent == nil {
+            
+            add(child: candidate)
+        }
+        
         for chunk in region.chunks {
             
             guard candidate.chunk(for: chunk.boundingVolume.tile,
                                   .chunk) == nil else { continue }
+            
+            chunk.removeFromParent()
             
             candidate.add(child: chunk)
         }
