@@ -93,7 +93,10 @@ public extension VertexDataStore {
         
         for vertex in value.footprint {
             
-            guard self.value(for: vertex) == nil else { return }
+            let existing = self.value(for: vertex)
+            
+            if let existing,
+               existing.footprint != value.footprint { return }
         }
         
         let partitions = value.footprint.reduce(into: [T: Set<V.K>]()) { result, vertex in
