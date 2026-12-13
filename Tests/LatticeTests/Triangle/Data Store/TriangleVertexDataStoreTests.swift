@@ -58,6 +58,56 @@ struct TriangleVertexDataStoreTests {
     }
     
     @Test
+    func valueUpdate() {
+        
+        let dataStore = DataStore()
+        
+        let vertex = Triangle.Vertex(-15, 17, -1)
+        
+        dataStore.set(.init(vertex: vertex,
+                            value: "old"))
+        
+        dataStore.set(.init(vertex: vertex,
+                            value: "new"))
+        
+        let result = dataStore.value(for: vertex)
+        
+        #expect(vertex == result?.vertex)
+        #expect(result?.value == "new")
+    }
+    
+    @Test
+    func valueLookupMiss() {
+        
+        let dataStore = DataStore()
+        
+        let vertex = Triangle.Vertex(99, 0, -99)
+        
+        #expect(dataStore.value(for: vertex) == nil)
+    }
+    
+    @Test
+    func setRejection() {
+        
+        let dataStore = DataStore()
+        
+        let vertex0 = Triangle.Vertex(-5, 1, 5)
+        let vertex1 = Triangle.Vertex(-4, 1, 4)
+        let vertex2 = Triangle.Vertex(-3, 1, 3)
+        
+        dataStore.set(.init(vertex: vertex0,
+                            value: "a",
+                            footprint: [vertex0, vertex1]))
+        
+        dataStore.set(.init(vertex: vertex1,
+                            value: "b",
+                            footprint: [vertex1, vertex2]))
+        
+        #expect(dataStore.value(for: vertex1)?.value == "a")
+        #expect(dataStore.value(for: vertex2) == nil)
+    }
+    
+    @Test
     func valueDeletion() {
         
         let dataStore = DataStore()
@@ -77,6 +127,75 @@ struct TriangleVertexDataStoreTests {
         
         #expect(regions.count == 0)
         #expect(chunks.count == 0)
+    }
+    
+    @Test
+    func chunkAndRegionLookup() {
+        
+        let dataStore = DataStore()
+        
+        let vertex = Triangle.Vertex(-15, 17, -1)
+        
+        dataStore.set(.init(vertex: vertex,
+                            value: vertex.id))
+        
+        let tile = Hexagon(vertex.vector(1.0),
+                           2.0)
+        
+        #expect(dataStore.chunk(for: tile,
+                                .tile) != nil)
+        
+        #expect(dataStore.region(for: tile,
+                                 .tile) != nil)
+        
+        let missVertex = Triangle.Vertex(99, 0, -99)
+        let missTile = Hexagon(missVertex.vector(1.0),
+                               2.0)
+        
+        #expect(dataStore.chunk(for: missTile,
+                                .tile) == nil)
+        
+        #expect(dataStore.region(for: missTile,
+                                 .tile) == nil)
+    }
+    
+    @Test
+    func chunksIntersecting() {
+        
+        let dataStore = DataStore()
+        
+        let vertex = Triangle.Vertex(-15, 17, -1)
+        
+        dataStore.set(.init(vertex: vertex,
+                            value: vertex.id))
+        
+        let hit = Triangle(-1, 1, 0)
+        let miss = Triangle(99, 0, -99)
+        
+        #expect(dataStore.chunks(intersecting: hit).count == 1)
+        #expect(dataStore.chunks(intersecting: miss).count == 0)
+    }
+    
+    @Test
+    func multiChunkFootprint() {
+        
+        let dataStore = DataStore()
+        
+        let vertex0 = Triangle.Vertex(-5, 1, 5)
+        let vertex1 = Triangle.Vertex(-4, 1, 4)
+        
+        dataStore.set(.init(vertex: vertex0,
+                            value: "multi",
+                            footprint: [vertex0, vertex1]))
+        
+        #expect(dataStore.value(for: vertex0)?.value == "multi")
+        #expect(dataStore.value(for: vertex1)?.value == "multi")
+        
+        let regions = dataStore.regions
+        let chunks = regions.flatMap(\.chunks)
+        
+        #expect(regions.count == 1)
+        #expect(chunks.count == 2)
     }
     
     // MARK: Wedge
@@ -108,12 +227,12 @@ struct TriangleVertexDataStoreTests {
     }
     
     @Test
-    func testWedge() {
+    func flatWedge() {
         
         let dataStore = DataStore()
         
-        let tile = Triangle(0, -2, 2)
-        let vertex = Triangle.Vertex(1, -2, 2)
+        let tile = Triangle(0, -1, 0)
+        let vertex = Triangle.Vertex(0, 0, 1)
         let chunk = tile.transpose(.tile,
                                    .chunk)
         let sieve = chunk.sieve(.chunk)
@@ -131,6 +250,20 @@ struct TriangleVertexDataStoreTests {
         #expect(wedge.data.count == footprint.count)
         #expect(vertices.contains(vertex))
         #expect(wedge.value(for: vertex)?.value == vertex.id)
+    }
+    
+    @Test
+    func emptyWedge() {
+        
+        let dataStore = DataStore()
+        
+        let tile = Triangle(8, -16, 8)
+        let chunk = tile.transpose(.tile,
+                                   .chunk)
+        
+        let wedge = dataStore.wedge(for: chunk.sieve(.chunk))
+        
+        #expect(wedge.data.isEmpty)
     }
     
     // MARK: Weave
@@ -161,12 +294,12 @@ struct TriangleVertexDataStoreTests {
     }
     
     @Test
-    func testWeave() {
+    func flatWeave() {
         
         let dataStore = DataStore()
         
-        let tile = Triangle(0, -2, 2)
-        let vertex = Triangle.Vertex(1, -2, 2)
+        let tile = Triangle(0, -1, 0)
+        let vertex = Triangle.Vertex(0, 0, 1)
         let chunk = tile.transpose(.tile,
                                    .chunk)
         let sieve = chunk.sieve(.chunk)

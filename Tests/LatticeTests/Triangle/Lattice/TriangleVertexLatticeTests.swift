@@ -36,7 +36,7 @@ private struct Value: DataStoreValue {
 @MainActor
 struct TriangleVertexLatticeTests {
     
-    // MARK: Data Store
+    // MARK: Lattice
     
     @Test
     func valueStorageAndRetrieval() {
@@ -92,6 +92,92 @@ struct TriangleVertexLatticeTests {
         #expect(dirtyChunks.count == 3)
     }
     
+    @Test
+    func soilablePropagation() {
+        
+        let lattice = Lattice()
+        
+        let vertex = Triangle.Vertex(9, 4, -12)
+        
+        let tiles = vertex.tiles.map {
+            
+            Triangle($0.vertex.vector(1.0), 1.0)
+        }
+        
+        let chunk = tiles[0].transpose(.tile,
+                                       .chunk)
+        let region = tiles[0].transpose(.tile,
+                                        .region)
+        
+        lattice.set(.init(vertex: vertex,
+                          value: vertex.id))
+        
+        let dirtyRegions = lattice.grid.dirtyRegions
+        let dirtyChunks = dirtyRegions.flatMap(\.dirtyChunks)
+        
+        #expect(dirtyRegions.count == 1)
+        #expect(region == dirtyRegions.first?.boundingVolume.tile)
+        
+        #expect(dirtyChunks.count == 1)
+        #expect(chunk == dirtyChunks.first?.boundingVolume.tile)
+    }
+    
+    @Test
+    func latticeMerge() throws {
+        
+        let source = Lattice()
+        let target = Lattice()
+        
+        let vertex = Triangle.Vertex(9, 4, -12)
+        let tile = Triangle(8, 4, -12)
+        let region = tile.transpose(.tile,
+                                    .region)
+        
+        source.set(.init(vertex: vertex,
+                         value: vertex.id))
+        
+        let slice = source.slice(for: region)
+        
+        try target.merge(#require(slice))
+        
+        #expect(vertex.id == target.value(for: vertex)?.value)
+        #expect(source.value(for: vertex) == nil)
+        
+        let sourceRegions = source.store.regions
+        let targetRegions = target.store.regions
+        
+        #expect(sourceRegions.count == 1)
+        #expect(sourceRegions.flatMap(\.chunks).count == 0)
+        
+        #expect(targetRegions.count == 1)
+        #expect(targetRegions.flatMap(\.chunks).count == 1)
+    }
+    
+    @Test
+    func mergeConflict() throws {
+        
+        let source = Lattice()
+        let target = Lattice()
+        
+        let vertex = Triangle.Vertex(9, 4, -12)
+        let tile = Triangle(8, 4, -12)
+        let region = tile.transpose(.tile,
+                                    .region)
+        
+        source.set(.init(vertex: vertex,
+                         value: "source"))
+        
+        target.set(.init(vertex: vertex,
+                         value: "target"))
+        
+        let slice = source.slice(for: region)
+        
+        try target.merge(#require(slice))
+        
+        #expect(target.value(for: vertex)?.value == "target")
+        #expect(target.store.regions.flatMap(\.chunks).count == 1)
+    }
+    
     // MARK: Lattice Slice
     
     @Test
@@ -127,5 +213,43 @@ struct TriangleVertexLatticeTests {
         #expect(slice?.region.boundingVolume.tile == region)
         #expect(values.count == footprint.count)
         #expect(vertices.contains(vertex))
+    }
+    
+    @Test
+    func sliceRemove() {
+        
+        let lattice = Lattice()
+        
+        let vertex = Triangle.Vertex(9, 4, -12)
+        let tile = Triangle(8, 4, -12)
+        let region = tile.transpose(.tile,
+                                    .region)
+        
+        let footprint = Set(vertex.vertices + [vertex])
+        
+        lattice.set(.init(vertex: vertex,
+                          value: vertex.id,
+                          footprint: footprint))
+        
+        let slice = lattice.slice(for: region)
+        
+        slice?.remove(keys: [vertex])
+        
+        #expect(lattice.value(for: vertex) == nil)
+        #expect(slice?.chunks.count == 2)
+        #expect(slice?.region.soilable.isDirty == true)
+        #expect(slice?.region.chunks.map(\.soilable.isDirty) == [true, true, true])
+    }
+    
+    @Test
+    func sliceMiss() {
+        
+        let lattice = Lattice()
+        
+        let tile = Triangle(99, 0, -99)
+        let region = tile.transpose(.tile,
+                                    .region)
+        
+        #expect(lattice.slice(for: region) == nil)
     }
 }
