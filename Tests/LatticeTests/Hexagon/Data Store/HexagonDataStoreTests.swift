@@ -60,6 +60,56 @@ struct HexagonDataStoreTests {
     }
     
     @Test
+    func valueUpdate() {
+        
+        let dataStore = DataStore()
+        
+        let tile = Hexagon(22, -5, -17)
+        
+        dataStore.set(.init(vertex: tile,
+                            value: "old"))
+        
+        dataStore.set(.init(vertex: tile,
+                            value: "new"))
+        
+        let result = dataStore.value(for: tile)
+        
+        #expect(tile == result?.vertex)
+        #expect(result?.value == "new")
+    }
+    
+    @Test
+    func valueLookupMiss() {
+        
+        let dataStore = DataStore()
+        
+        let tile = Hexagon(99, 0, -99)
+        
+        #expect(dataStore.value(for: tile) == nil)
+    }
+    
+    @Test
+    func setRejection() {
+        
+        let dataStore = DataStore()
+        
+        let tile0 = Hexagon(2, 0, -2)
+        let tile1 = Hexagon(3, 0, -3)
+        let tile2 = Hexagon(4, 0, -4)
+        
+        dataStore.set(.init(vertex: tile0,
+                            value: "a",
+                            footprint: [tile0, tile1]))
+        
+        dataStore.set(.init(vertex: tile1,
+                            value: "b",
+                            footprint: [tile1, tile2]))
+        
+        #expect(dataStore.value(for: tile1)?.value == "a")
+        #expect(dataStore.value(for: tile2) == nil)
+    }
+    
+    @Test
     func valueDeletion() {
         
         let dataStore = DataStore()
@@ -79,6 +129,74 @@ struct HexagonDataStoreTests {
         
         #expect(regions.count == 0)
         #expect(chunks.count == 0)
+    }
+    
+    @Test
+    func chunkAndRegionLookup() {
+        
+        let dataStore = DataStore()
+        
+        let tile = Hexagon(2, 0, -2)
+        
+        dataStore.set(.init(vertex: tile,
+                            value: tile.id))
+        
+        #expect(dataStore.chunk(for: tile,
+                                .tile) != nil)
+        
+        #expect(dataStore.region(for: tile,
+                                 .tile) != nil)
+        
+        let miss = Hexagon(99, 0, -99)
+        
+        #expect(dataStore.chunk(for: miss,
+                                .tile) == nil)
+        
+        #expect(dataStore.region(for: miss,
+                                 .tile) == nil)
+    }
+    
+    @Test
+    func chunksIntersecting() {
+        
+        let dataStore = DataStore()
+        
+        let tile0 = Hexagon(2, 0, -2)
+        let tile1 = Hexagon(3, 0, -3)
+        
+        dataStore.set(.init(vertex: tile0,
+                            value: tile0.id))
+        
+        dataStore.set(.init(vertex: tile1,
+                            value: tile1.id))
+        
+        let hit = Hexagon(0, 0, 0)
+        let miss = Hexagon(99, 0, -99)
+        
+        #expect(dataStore.chunks(intersecting: hit).count == 2)
+        #expect(dataStore.chunks(intersecting: miss).count == 0)
+    }
+    
+    @Test
+    func multiChunkFootprint() {
+        
+        let dataStore = DataStore()
+        
+        let tile0 = Hexagon(2, 0, -2)
+        let tile1 = Hexagon(3, 0, -3)
+        
+        dataStore.set(.init(vertex: tile0,
+                            value: "multi",
+                            footprint: [tile0, tile1]))
+        
+        #expect(dataStore.value(for: tile0)?.value == "multi")
+        #expect(dataStore.value(for: tile1)?.value == "multi")
+        
+        let regions = dataStore.regions
+        let chunks = regions.flatMap(\.chunks)
+        
+        #expect(regions.count == 1)
+        #expect(chunks.count == 2)
     }
     
     // MARK: Wedge
@@ -105,5 +223,19 @@ struct HexagonDataStoreTests {
         #expect(wedge.data.count == footprint.count)
         #expect(tiles.contains(tile))
         #expect(wedge.value(for: tile)?.value == tile.id)
+    }
+    
+    @Test
+    func emptyWedge() {
+        
+        let dataStore = DataStore()
+        
+        let tile = Hexagon(15, -6, -9)
+        let chunk = tile.transpose(.tile,
+                                   .chunk)
+        
+        let wedge = dataStore.wedge(for: chunk.sieve(.chunk))
+        
+        #expect(wedge.data.isEmpty)
     }
 }

@@ -138,6 +138,60 @@ struct TriangleLatticeTests {
         #expect(chunks.count == 0)
     }
     
+    @Test
+    func latticeMerge() throws {
+        
+        let source = Lattice()
+        let target = Lattice()
+        
+        let tile = Triangle(8, -16, 8)
+        let region = tile.transpose(.tile,
+                                    .region)
+        
+        source.set(.init(vertex: tile,
+                         value: tile.id))
+        
+        let slice = source.slice(for: region)
+        
+        try target.merge(#require(slice))
+        
+        #expect(tile.id == target.value(for: tile)?.value)
+        #expect(source.value(for: tile) == nil)
+        
+        let sourceRegions = source.store.regions
+        let targetRegions = target.store.regions
+        
+        #expect(sourceRegions.count == 1)
+        #expect(sourceRegions.flatMap(\.chunks).count == 0)
+        
+        #expect(targetRegions.count == 1)
+        #expect(targetRegions.flatMap(\.chunks).count == 1)
+    }
+    
+    @Test
+    func mergeConflict() throws {
+        
+        let source = Lattice()
+        let target = Lattice()
+        
+        let tile = Triangle(8, -16, 8)
+        let region = tile.transpose(.tile,
+                                    .region)
+        
+        source.set(.init(vertex: tile,
+                         value: "source"))
+        
+        target.set(.init(vertex: tile,
+                         value: "target"))
+        
+        let slice = source.slice(for: region)
+        
+        try target.merge(#require(slice))
+        
+        #expect(target.value(for: tile)?.value == "target")
+        #expect(target.store.regions.flatMap(\.chunks).count == 1)
+    }
+    
     // MARK: Lattice Slice
     
     @Test
@@ -172,5 +226,42 @@ struct TriangleLatticeTests {
         #expect(slice?.region.boundingVolume.tile == region)
         #expect(values.count == footprint.count)
         #expect(tiles.contains(tile))
+    }
+    
+    @Test
+    func sliceRemove() {
+        
+        let lattice = Lattice()
+        
+        let tile = Triangle(8, -16, 8)
+        let region = tile.transpose(.tile,
+                                    .region)
+        
+        let footprint = Set(tile.adjacent + [tile])
+        
+        lattice.set(.init(vertex: tile,
+                          value: tile.id,
+                          footprint: footprint))
+        
+        let slice = lattice.slice(for: region)
+        
+        slice?.remove(keys: [tile])
+        
+        #expect(lattice.value(for: tile) == nil)
+        #expect(slice?.chunks.count == 1)
+        #expect(slice?.region.soilable.isDirty == true)
+        #expect(slice?.region.chunks.map(\.soilable.isDirty) == [true])
+    }
+    
+    @Test
+    func sliceMiss() {
+        
+        let lattice = Lattice()
+        
+        let tile = Triangle(99, 0, -99)
+        let region = tile.transpose(.tile,
+                                    .region)
+        
+        #expect(lattice.slice(for: region) == nil)
     }
 }

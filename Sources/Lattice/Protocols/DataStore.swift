@@ -73,8 +73,15 @@ public extension DataStore {
                                                                                      .region),
                                                  grid.lattice)
             
+            if region.parent == nil {
+                
+                add(child: region)
+            }
+            
             guard let candidate = region.chunk(for: chunk.boundingVolume.tile,
                                                .chunk) else {
+                
+                chunk.removeFromParent()
                 
                 region.add(child: chunk)
                 
