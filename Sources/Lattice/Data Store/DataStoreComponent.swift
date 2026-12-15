@@ -9,7 +9,7 @@ import Apiary
 
 public struct DataStoreComponent<V: DataStoreValue>: @MainActor Component {
     
-    public static var componentID: String { "Data" }
+    public static var componentID: String { "\(V.self)".lowercased() + "_store" }
     
     internal var data: [V.K: V]
     
