@@ -30,6 +30,7 @@ public protocol Lattice where G.T.SI == S.SI, G.T == S.I, V == S.V {
     func slice(for tile: G.T) -> SL?
     
     func value(for key: V.K) -> V?
+    func values(for keys: [V.K]) -> [V]
 }
 
 public extension Lattice {
@@ -64,5 +65,13 @@ public extension Lattice {
     func value(for key: V.K) -> V? {
         
         store.value(for: key)
+    }
+    
+    func values(for keys: [V.K]) -> [V] {
+        
+        keys.compactMap {
+            
+            value(for: $0)
+        }
     }
 }

@@ -36,6 +36,7 @@ public protocol DataStore: Entity {
     func set(_ value: V)
     
     func value(for key: V.K) -> V?
+    func values(for keys: [V.K]) -> [V]
     
     func wedge(for sieve: SI) -> W
 }
@@ -89,6 +90,14 @@ public extension DataStore {
             }
             
             candidate.merge(chunk)
+        }
+    }
+    
+    func values(for keys: [V.K]) -> [V] {
+        
+        keys.compactMap {
+            
+            value(for: $0)
         }
     }
 }
