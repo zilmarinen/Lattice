@@ -31,9 +31,16 @@ public protocol Lattice where G.T.SI == S.SI, G.T == S.I, V == S.V {
     
     func value(for key: V.K) -> V?
     func values(for keys: [V.K]) -> [V]
+    
+    func collides(with value: V) -> Bool
 }
 
 public extension Lattice {
+    
+    func collides(with value: V) -> Bool {
+        
+        store.collides(with: value)
+    }
     
     func remove(_ keys: Set<V.K>) {
         

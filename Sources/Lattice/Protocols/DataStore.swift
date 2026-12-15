@@ -39,9 +39,24 @@ public protocol DataStore: Entity {
     func values(for keys: [V.K]) -> [V]
     
     func wedge(for sieve: SI) -> W
+    
+    func collides(with value: V) -> Bool
 }
 
 public extension DataStore {
+    
+    func collides(with value: V) -> Bool {
+        
+        for vertex in value.footprint {
+            
+            let existing = self.value(for: vertex)
+            
+            if let existing,
+               existing.footprint != value.footprint { return true }
+        }
+        
+        return false
+    }
     
     func region(for tile: T,
                 _ from: Scale) -> R? {

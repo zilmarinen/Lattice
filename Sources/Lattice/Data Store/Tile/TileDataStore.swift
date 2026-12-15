@@ -72,13 +72,7 @@ public extension TileDataStore {
     
     func set(_ value: V) {
         
-        for vertex in value.footprint {
-            
-            let existing = self.value(for: vertex)
-            
-            if let existing,
-               existing.footprint != value.footprint { return }
-        }
+        guard !collides(with: value) else { return }
         
         let partitions = value.footprint.reduce(into: [T: Set<V.K>]()) { result, vertex in
             
