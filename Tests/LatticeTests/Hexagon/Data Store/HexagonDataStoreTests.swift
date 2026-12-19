@@ -199,6 +199,64 @@ struct HexagonDataStoreTests {
         #expect(chunks.count == 2)
     }
     
+    // MARK: Merge
+    
+    @Test
+    func merge() {
+        
+        let source = DataStore()
+        let target = DataStore()
+        
+        let tile = Hexagon(15, -6, -9)
+        let region = tile.transpose(.tile,
+                                    .region)
+        
+        source.set(.init(vertex: tile,
+                         value: tile.id))
+        
+        let chunks = source.chunks(intersecting: region)
+        
+        target.merge(chunks)
+        
+        #expect(tile.id == target.value(for: tile)?.value)
+        #expect(source.value(for: tile) == nil)
+        
+        let sourceRegions = source.regions
+        let targetRegions = target.regions
+        
+        #expect(sourceRegions.count == 1)
+        #expect(sourceRegions.flatMap(\.chunks).count == 0)
+        
+        #expect(targetRegions.count == 1)
+        #expect(targetRegions.flatMap(\.chunks).count == 1)
+    }
+    
+    @Test
+    func mergeConflict() {
+        
+        let source = DataStore()
+        let target = DataStore()
+        
+        let tile = Hexagon(15, -6, -9)
+        let region = tile.transpose(.tile,
+                                    .region)
+        
+        source.set(.init(vertex: tile,
+                         value: "source"))
+        
+        target.set(.init(vertex: tile,
+                         value: "target"))
+        
+        let chunks = source.chunks(intersecting: region)
+        
+        target.merge(chunks)
+        
+        #expect(target.value(for: tile)?.value == "target")
+        #expect(target.regions.flatMap(\.chunks).count == 1)
+        
+        #expect(source.regions.flatMap(\.chunks).count == 1)
+    }
+    
     // MARK: Wedge
     
     @Test
