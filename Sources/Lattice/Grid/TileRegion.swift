@@ -10,8 +10,8 @@ import Deltille
 
 public class TileRegion<C: TileChunk<T>, T: Tile>: Entity, HasBoundingVolume {
     
-    public required init(_ tile: T,
-                         _ lattice: Double) {
+    internal required init(_ tile: T,
+                           _ lattice: Double) {
         
         super.init(lattice)
         
@@ -19,9 +19,10 @@ public class TileRegion<C: TileChunk<T>, T: Tile>: Entity, HasBoundingVolume {
                                        .region))
     }
     
-    public required init(from decoder: any Decoder) throws {
+    @available(*, unavailable)
+    public required init(from _: any Decoder) throws {
         
-        try super.init(from: decoder)
+        fatalError("init(from decoder:) has not been implemented")
     }
 }
 

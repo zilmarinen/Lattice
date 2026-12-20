@@ -19,8 +19,9 @@ open class TileChunk<T: Tile>: Entity, HasBoundingVolume {
                                        .chunk))
     }
     
-    public required init(from decoder: any Decoder) throws {
+    @available(*, unavailable)
+    public required init(from _: any Decoder) throws {
         
-        try super.init(from: decoder)
+        fatalError("init(from decoder:) has not been implemented")
     }
 }
