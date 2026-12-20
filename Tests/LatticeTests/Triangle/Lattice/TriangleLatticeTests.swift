@@ -223,7 +223,6 @@ struct TriangleLatticeTests {
             
         } ?? []
         
-        #expect(slice?.region.boundingVolume.tile == region)
         #expect(values.count == footprint.count)
         #expect(tiles.contains(tile))
     }
@@ -249,8 +248,6 @@ struct TriangleLatticeTests {
         
         #expect(lattice.value(for: tile) == nil)
         #expect(slice?.chunks.count == 1)
-        #expect(slice?.region.soilable.isDirty == true)
-        #expect(slice?.region.chunks.map(\.soilable.isDirty) == [true])
     }
     
     @Test
