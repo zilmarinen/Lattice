@@ -34,7 +34,7 @@ open class TileLattice<C: TileChunk<V.T>, V: DataStoreValue>: Entity, Lattice wh
 
 public extension TileLattice {
     
-    func merge(_ slice: SL) {
+    func merge(_ slice: Slice<V.T, V>) {
         
         store.merge(slice.chunks)
         

@@ -34,7 +34,7 @@ open class VertexLattice<C: TileChunk<V.T.D>, V: DataStoreValue>: Entity, Lattic
 
 public extension VertexLattice {
     
-    func merge(_ slice: SL) {
+    func merge(_ slice: Slice<V.T, V>) {
         
         store.merge(slice.chunks)
         

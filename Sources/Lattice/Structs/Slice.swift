@@ -1,5 +1,5 @@
 //
-//  LatticeSlice.swift
+//  Slice.swift
 //  Lattice
 //
 //  Created by Zack Brown on 04/09/2026.
@@ -7,7 +7,7 @@
 
 import Deltille
 
-public struct LatticeSlice<T: Tile, V: DataStoreValue>: @MainActor Codable, Slice {
+public struct Slice<T: Tile, V: DataStoreValue>: @MainActor Codable {
     
     public let chunks: [DataStoreChunk<T, V>]
     
@@ -17,7 +17,7 @@ public struct LatticeSlice<T: Tile, V: DataStoreValue>: @MainActor Codable, Slic
     }
 }
 
-public extension LatticeSlice {
+public extension Slice {
     
     var isEmpty: Bool {
         
@@ -26,7 +26,7 @@ public extension LatticeSlice {
 }
 
 @MainActor
-public extension LatticeSlice {
+public extension Slice {
     
     func remove(keys: Set<V.K>) {
         
