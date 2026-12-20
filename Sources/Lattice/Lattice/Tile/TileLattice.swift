@@ -38,7 +38,7 @@ public extension TileLattice {
         
         store.merge(slice.chunks)
         
-        grid.merge(slice.region)
+        // grid.merge(slice.region)
     }
     
     func propagate(_ keys: Set<V.K>,

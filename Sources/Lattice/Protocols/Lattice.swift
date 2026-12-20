@@ -58,15 +58,13 @@ public extension Lattice {
                   true)
     }
     
-    func slice(for tile: G.T) -> LatticeSlice<G.C, S.T, G.T, V>? {
-        
-        guard let region = grid.region(for: tile,
-                                       .region) else { return nil }
+    func slice(for tile: G.T) -> LatticeSlice<S.T, V>? {
         
         let chunks = store.chunks(intersecting: tile)
         
-        return .init(chunks: chunks,
-                     region: region)
+        guard !chunks.isEmpty else { return nil }
+        
+        return .init(chunks)
     }
     
     func value(for key: V.K) -> V? {
