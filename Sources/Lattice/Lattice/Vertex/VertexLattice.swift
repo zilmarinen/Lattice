@@ -38,9 +38,9 @@ public extension VertexLattice {
         
         store.merge(slice.chunks)
         
-        let keys = Set(slice.chunks.compactMap {
+        let keys = Set(slice.chunks.flatMap {
             
-            $0.store.data.keys.first
+            $0.store.data.keys
         })
         
         propagate(keys,
