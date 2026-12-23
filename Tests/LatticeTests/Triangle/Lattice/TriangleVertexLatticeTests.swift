@@ -215,6 +215,33 @@ struct TriangleVertexLatticeTests {
     }
     
     @Test
+    func latticeSliceBoundaryVertex() {
+        
+        let lattice = Lattice()
+        
+        // A vertex whose world position falls inside the region, but whose chunk's
+        // six corners all fall outside it. The chunk must still be returned, or the
+        // vertex is silently lost from the slice.
+        let vertex = Triangle.Vertex(-40, 13, 27)
+        let region = Triangle(-3, 1, 2)
+        
+        lattice.set(.init(vertex: vertex,
+                          value: vertex.id))
+        
+        let slice = lattice.slice(for: region)
+        
+        let values = slice?.chunks.flatMap {
+            
+            $0.store.data.values
+            
+        } ?? []
+        
+        #expect(slice != nil)
+        #expect(values.contains { $0.vertex == vertex })
+        #expect(vertex.id == lattice.value(for: vertex)?.value)
+    }
+    
+    @Test
     func sliceRemove() {
         
         let lattice = Lattice()
