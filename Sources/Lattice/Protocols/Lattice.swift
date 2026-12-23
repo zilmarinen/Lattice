@@ -12,13 +12,12 @@ public protocol Lattice where G.T.SI == S.SI, G.T == S.I, V == S.V {
     
     associatedtype G: Grid
     associatedtype S: DataStore
-    associatedtype SL: Slice
     associatedtype V: DataStoreValue
     
     var grid: G { get }
     var store: S { get }
     
-    func merge(_ slice: SL)
+    func merge(_ slice: Slice<S.T, V>)
     
     func propagate(_ keys: Set<V.K>,
                    _ insertion: Bool)
@@ -27,7 +26,7 @@ public protocol Lattice where G.T.SI == S.SI, G.T == S.I, V == S.V {
     
     func set(_ value: V)
     
-    func slice(for tile: G.T) -> SL?
+    func slice(for tile: G.T) -> Slice<S.T, V>?
     
     func value(for key: V.K) -> V?
     func values(for keys: [V.K]) -> [V]
@@ -58,15 +57,13 @@ public extension Lattice {
                   true)
     }
     
-    func slice(for tile: G.T) -> LatticeSlice<G.C, S.T, G.T, V>? {
-        
-        guard let region = grid.region(for: tile,
-                                       .region) else { return nil }
+    func slice(for tile: G.T) -> Slice<S.T, V>? {
         
         let chunks = store.chunks(intersecting: tile)
         
-        return .init(chunks: chunks,
-                     region: region)
+        guard !chunks.isEmpty else { return nil }
+        
+        return .init(chunks)
     }
     
     func value(for key: V.K) -> V? {

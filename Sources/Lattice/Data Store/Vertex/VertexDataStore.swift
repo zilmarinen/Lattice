@@ -30,22 +30,31 @@ public extension VertexDataStore {
     
     func chunks(intersecting tile: V.T.D) -> [C] {
         
-        regions.flatMap { region in
+        let corners = tile.vertices(.region).map {
+            
+            $0.vector(grid.lattice)
+        }
+        
+        return regions.flatMap { region in
             
             region.chunks.filter { chunk in
                 
-                for vertex in chunk.boundingVolume.tile.vertices(.chunk) {
+                let chunkTile = chunk.boundingVolume.tile
+                
+                for corner in chunkTile.vertices(.chunk) {
                     
-                    let dual = V.T.D(vertex.vector(grid.lattice * 2.0),
-                                     grid.lattice)
+                    let world = corner.vector(grid.lattice * 2.0)
                     
-                    let region = dual.transpose(.tile,
-                                                .region)
+                    guard !tile.contains(world,
+                                         .region,
+                                         grid.lattice) else { return true }
+                }
+                
+                for corner in corners {
                     
-                    if region == tile {
-                        
-                        return true
-                    }
+                    guard !chunkTile.contains(corner,
+                                              .chunk,
+                                              grid.lattice * 2.0) else { return true }
                 }
                 
                 return false

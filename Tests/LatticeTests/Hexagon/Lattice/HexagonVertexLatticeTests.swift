@@ -210,7 +210,6 @@ struct HexagonVertexLatticeTests {
             
         } ?? []
         
-        #expect(slice?.region.boundingVolume.tile == region)
         #expect(values.count == footprint.count)
         #expect(vertices.contains(vertex))
     }
@@ -237,8 +236,6 @@ struct HexagonVertexLatticeTests {
         
         #expect(lattice.value(for: vertex) == nil)
         #expect(slice?.chunks.count == 1)
-        #expect(slice?.region.soilable.isDirty == true)
-        #expect(slice?.region.chunks.map(\.soilable.isDirty) == [true])
     }
     
     @Test

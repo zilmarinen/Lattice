@@ -34,11 +34,17 @@ open class VertexLattice<C: TileChunk<V.T.D>, V: DataStoreValue>: Entity, Lattic
 
 public extension VertexLattice {
     
-    func merge(_ slice: SL) {
+    func merge(_ slice: Slice<V.T, V>) {
         
         store.merge(slice.chunks)
         
-        grid.merge(slice.region)
+        let keys = Set(slice.chunks.flatMap {
+            
+            $0.store.data.keys
+        })
+        
+        propagate(keys,
+                  true)
     }
     
     func propagate(_ keys: Set<V.K>,
