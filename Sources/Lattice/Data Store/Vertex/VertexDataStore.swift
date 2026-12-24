@@ -62,7 +62,8 @@ public extension VertexDataStore {
         }
     }
     
-    func remove(_ keys: Set<V.K>) {
+    @discardableResult
+    func remove(_ keys: Set<V.K>) -> Set<V.K> {
         
         let footprint = keys.reduce(into: Set<V.K>()) { result, vertex in
             
@@ -96,6 +97,8 @@ public extension VertexDataStore {
             
             region.removeFromParent()
         }
+        
+        return footprint
     }
     
     func set(_ value: V) {

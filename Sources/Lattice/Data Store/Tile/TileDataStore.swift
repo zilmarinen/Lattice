@@ -40,7 +40,8 @@ public extension TileDataStore {
         }
     }
     
-    func remove(_ keys: Set<V.K>) {
+    @discardableResult
+    func remove(_ keys: Set<V.K>) -> Set<V.K> {
         
         let footprint = keys.reduce(into: Set<V.K>()) { result, vertex in
             
@@ -68,6 +69,8 @@ public extension TileDataStore {
             
             region.removeFromParent()
         }
+        
+        return footprint
     }
     
     func set(_ value: V) {

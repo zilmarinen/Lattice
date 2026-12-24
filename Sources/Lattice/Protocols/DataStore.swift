@@ -31,7 +31,8 @@ public protocol DataStore: Entity {
     
     func merge(_ chunks: [C])
     
-    func remove(_ keys: Set<V.K>)
+    @discardableResult
+    func remove(_ keys: Set<V.K>) -> Set<V.K>
     
     func set(_ value: V)
     

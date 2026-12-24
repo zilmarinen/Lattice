@@ -43,9 +43,9 @@ public extension Lattice {
     
     func remove(_ keys: Set<V.K>) {
         
-        store.remove(keys)
+        let footprint = store.remove(keys)
         
-        propagate(keys,
+        propagate(footprint,
                   false)
     }
     

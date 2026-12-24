@@ -93,6 +93,36 @@ struct TriangleLatticeTests {
     }
     
     @Test
+    func multiChunkFootprintDeletion() {
+        
+        let lattice = Lattice()
+        
+        let tile0 = Triangle(-1, -1, 2)
+        let tile1 = Triangle(-2, -1, 2)
+        
+        #expect(tile0.transpose(.tile,
+                                .chunk) != tile1.transpose(.tile,
+                                                           .chunk))
+        
+        lattice.set(.init(vertex: tile0,
+                          value: "multi",
+                          footprint: [tile0, tile1]))
+        
+        lattice.remove([tile0])
+        
+        #expect(lattice.value(for: tile1) == nil)
+        
+        let dirtyRegions = lattice.grid.dirtyRegions
+        let dirtyChunks = Set(dirtyRegions.flatMap {
+            
+            $0.dirtyChunks.map(\.boundingVolume.tile)
+        })
+        
+        #expect(dirtyRegions.count == 1)
+        #expect(dirtyChunks.count == 2)
+    }
+    
+    @Test
     func soilablePropagation() {
         
         let lattice = Lattice()
