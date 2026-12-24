@@ -95,13 +95,13 @@ struct HexagonVertexDataStoreTests {
         let vertex1 = Hexagon.Vertex(-3, 2, 2)
         let vertex2 = Hexagon.Vertex(-3, 3, 3)
         
-        dataStore.set(.init(vertex: vertex0,
-                            value: "a",
-                            footprint: [vertex0, vertex1]))
+        #expect(dataStore.set(.init(vertex: vertex0,
+                                    value: "a",
+                                    footprint: [vertex0, vertex1])) == true)
         
-        dataStore.set(.init(vertex: vertex1,
-                            value: "b",
-                            footprint: [vertex1, vertex2]))
+        #expect(dataStore.set(.init(vertex: vertex1,
+                                    value: "b",
+                                    footprint: [vertex1, vertex2])) == false)
         
         #expect(dataStore.value(for: vertex1)?.value == "a")
         #expect(dataStore.value(for: vertex2) == nil)

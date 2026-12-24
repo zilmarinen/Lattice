@@ -123,6 +123,35 @@ struct TriangleLatticeTests {
     }
     
     @Test
+    func rejectedSetDoesNotPropagate() {
+        
+        let lattice = Lattice()
+        
+        let tile0 = Triangle(-17, 11, 5)
+        
+        lattice.set(.init(vertex: tile0,
+                          value: "anchor"))
+        
+        let tileFar = Triangle(50, -30, -20)
+        
+        // Collides with the anchor's footprint -> store must reject.
+        #expect(lattice.set(.init(vertex: tileFar,
+                                  value: "rejected",
+                                  footprint: [tileFar, tile0])) == false)
+        
+        #expect(lattice.value(for: tileFar) == nil)
+        
+        let dirtyRegions = lattice.grid.dirtyRegions
+        let dirtyChunks = Set(dirtyRegions.flatMap {
+            
+            $0.dirtyChunks.map(\.boundingVolume.tile)
+        })
+        
+        #expect(dirtyRegions.count == 1)
+        #expect(dirtyChunks.count == 1)
+    }
+    
+    @Test
     func soilablePropagation() {
         
         let lattice = Lattice()

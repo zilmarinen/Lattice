@@ -24,7 +24,8 @@ public protocol Lattice where G.T.SI == S.SI, G.T == S.I, V == S.V {
     
     func remove(_ keys: Set<V.K>)
     
-    func set(_ value: V)
+    @discardableResult
+    func set(_ value: V) -> Bool
     
     func slice(for tile: G.T) -> Slice<S.T, V>?
     
@@ -49,12 +50,15 @@ public extension Lattice {
                   false)
     }
     
-    func set(_ value: V) {
+    @discardableResult
+    func set(_ value: V) -> Bool {
         
-        store.set(value)
+        guard store.set(value) else { return false }
         
         propagate(value.footprint,
                   true)
+        
+        return true
     }
     
     func slice(for tile: G.T) -> Slice<S.T, V>? {

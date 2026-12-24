@@ -73,9 +73,10 @@ public extension TileDataStore {
         return footprint
     }
     
-    func set(_ value: V) {
+    @discardableResult
+    func set(_ value: V) -> Bool {
         
-        guard !collides(with: value) else { return }
+        guard !collides(with: value) else { return false }
         
         let partitions = value.footprint.reduce(into: [T: Set<V.K>]()) { result, vertex in
             
@@ -124,6 +125,8 @@ public extension TileDataStore {
                 }
             }
         }
+        
+        return true
     }
     
     func value(for key: V.K) -> V? {

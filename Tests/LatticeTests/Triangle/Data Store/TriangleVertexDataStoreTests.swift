@@ -95,13 +95,13 @@ struct TriangleVertexDataStoreTests {
         let vertex1 = Triangle.Vertex(-4, 1, 4)
         let vertex2 = Triangle.Vertex(-3, 1, 3)
         
-        dataStore.set(.init(vertex: vertex0,
-                            value: "a",
-                            footprint: [vertex0, vertex1]))
+        #expect(dataStore.set(.init(vertex: vertex0,
+                                    value: "a",
+                                    footprint: [vertex0, vertex1])) == true)
         
-        dataStore.set(.init(vertex: vertex1,
-                            value: "b",
-                            footprint: [vertex1, vertex2]))
+        #expect(dataStore.set(.init(vertex: vertex1,
+                                    value: "b",
+                                    footprint: [vertex1, vertex2])) == false)
         
         #expect(dataStore.value(for: vertex1)?.value == "a")
         #expect(dataStore.value(for: vertex2) == nil)

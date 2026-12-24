@@ -120,6 +120,35 @@ struct HexagonLatticeTests {
     }
     
     @Test
+    func rejectedSetDoesNotPropagate() {
+        
+        let lattice = Lattice()
+        
+        let tile0 = Hexagon(22, -5, -17)
+        
+        lattice.set(.init(vertex: tile0,
+                          value: "anchor"))
+        
+        let tileFar = Hexagon(100, -40, -60)
+        
+        // Collides with the anchor's footprint -> store must reject.
+        #expect(lattice.set(.init(vertex: tileFar,
+                                  value: "rejected",
+                                  footprint: [tileFar, tile0])) == false)
+        
+        #expect(lattice.value(for: tileFar) == nil)
+        
+        let dirtyRegions = lattice.grid.dirtyRegions
+        let dirtyChunks = Set(dirtyRegions.flatMap {
+            
+            $0.dirtyChunks.map(\.boundingVolume.tile)
+        })
+        
+        #expect(dirtyRegions.count == 1)
+        #expect(dirtyChunks.count == 1)
+    }
+    
+    @Test
     func soilablePropagation() {
         
         let lattice = Lattice()

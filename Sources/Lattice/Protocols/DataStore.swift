@@ -34,7 +34,8 @@ public protocol DataStore: Entity {
     @discardableResult
     func remove(_ keys: Set<V.K>) -> Set<V.K>
     
-    func set(_ value: V)
+    @discardableResult
+    func set(_ value: V) -> Bool
     
     func value(for key: V.K) -> V?
     func values(for keys: [V.K]) -> [V]
