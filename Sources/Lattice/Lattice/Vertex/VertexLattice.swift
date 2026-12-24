@@ -9,7 +9,7 @@ import Apiary
 import Deltille
 
 @MainActor
-open class VertexLattice<C: TileChunk<V.T.D>, V: DataStoreValue>: Entity, Lattice where V.K == V.T.D.V, V.K == V.T.D.SI.V, V.K.T == V.T.D {
+open class VertexLattice<C: TileChunk<V.T.D>, V: DataStoreValue>: Entity, Lattice where V.K == V.T.D.SI.V, V.K.T == V.T.D {
     
     public let grid: TileGrid<C, V.T.D>
     public let store: VertexDataStore<V>

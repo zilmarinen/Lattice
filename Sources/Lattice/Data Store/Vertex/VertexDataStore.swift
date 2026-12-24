@@ -8,7 +8,7 @@
 import Apiary
 import Deltille
 
-public class VertexDataStore<V: DataStoreValue>: Entity, DataStore where V.K == V.T.D.V, V.K == V.T.D.SI.V {
+public class VertexDataStore<V: DataStoreValue>: Entity, DataStore where V.K == V.T.D.SI.V {
     
     public typealias C = DataStoreChunk<V.T, V>
     public typealias R = DataStoreRegion<C, V.T, V>
