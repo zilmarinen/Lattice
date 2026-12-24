@@ -124,7 +124,7 @@ public extension VertexDataStore {
             
             let region = region(for: hexagon,
                                 .region) ?? R(hexagon,
-                                              grid.lattice * 2.0)
+                                              grid.lattice)
             
             if region.parent == nil {
                 
@@ -138,7 +138,7 @@ public extension VertexDataStore {
                 
                 let chunk = region.chunk(for: partition,
                                          .chunk) ?? C(partition,
-                                                      grid.lattice * 2.0)
+                                                      grid.lattice)
                 
                 if chunk.parent == nil {
                     
